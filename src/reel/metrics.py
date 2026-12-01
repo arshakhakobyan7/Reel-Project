@@ -1,7 +1,6 @@
-"""Processing metrics, compute "cost" and the time budget (T-805; NFR-7, NFR-8, M-1 … M-6,
-D-020, D-050).
+"""Processing metrics, compute "cost" and the time budget.
 
-Local Whisper and Ollama cost no money (D-020), so the cost of a recording is its processing
+Local Whisper and Ollama cost no money, so the cost of a recording is its processing
 time: the stage runs' wall-clock time, split into compute for Whisper (the transcribe
 stage), the LLM (the clean and chapters stages, from the token meter) and rendering, plus the
 LLM tokens.
@@ -11,7 +10,7 @@ The success metrics, over the jobs created in a period:
 - the median time from the file to the links: from the job's creation (the file was found
   and stable) to Done;
 - the same-evening rate: Done jobs finished on the day the file arrived, before
-  ``schedule.same_evening_cutoff`` (local time, Q-3);
+  ``schedule.same_evening_cutoff`` (local time);
 - the share processed without staff: Done jobs with no staff event;
 - the budget: jobs whose processing took longer than ``budget.max_processing_minutes``.
 """
@@ -37,7 +36,7 @@ def _run_seconds(run: StageRun) -> float:
     if run.finished_at is None:
         return 0.0
     seconds = (run.finished_at - run.started_at).total_seconds()
-    # Time the PC was asleep during the run is not work (D-056).
+    # Time the PC was asleep during the run is not work.
     return max(seconds - _number((run.metrics or {}).get("suspended_seconds")), 0.0)
 
 

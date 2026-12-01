@@ -1,5 +1,5 @@
-"""Group mapping file ``config/groups.toml`` (FR-3, FR-34, D-018); groups typed in the
-dashboard are added to it (D-061)."""
+"""Group mapping file ``config/groups.toml``; groups typed in the
+dashboard are added to it."""
 
 import json
 import os
@@ -71,7 +71,7 @@ class GroupsFile(BaseModel):
 
 
 def add_group(path: Path, name: str, *, note: str = "") -> tuple[str, bool]:
-    """Append an empty table for a new group to groups.toml (D-061).
+    """Append an empty table for a new group to groups.toml.
 
     Staff type a group's name in the dashboard; its IDs stay empty until someone fills them
     in (they may stay empty while the integrations run in dry-run). The file's text is kept:

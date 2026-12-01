@@ -1,4 +1,4 @@
-"""The Google Cloud setup script (T-1018): files Reel writes must belong to the reel user.
+"""The Google Cloud setup script: files Reel writes must belong to the reel user.
 
 setup.sh runs as root. A file that a root shell creates (for example with ``>>``) is owned by
 root, and Reel, which runs as ``reel``, then cannot write it. That stopped every LLM stage on the

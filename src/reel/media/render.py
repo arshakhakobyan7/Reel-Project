@@ -1,4 +1,4 @@
-"""Render the cleaned video from the cut list (T-405; FR-10, FR-11, NFR-4, D-037).
+"""Render the cleaned video from the cut list.
 
 One FFmpeg filter graph, written to a file so long cut lists do not hit
 the Windows command-line limit: every part of the lesson is an input; each kept segment is
@@ -7,11 +7,11 @@ joins) and all segments are joined with ``concat``. Loudness is normalised in tw
 the cleaned audio is measured first (``loudnorm`` print), then normalised linearly to the target.
 
 Pictures taller than ``render.max_height`` (shorter side, so portrait works too) are scaled
-down, never up (D-037). ``video_encoder = "auto"`` runs everything on the Intel GPU (Quick Sync
-decode, ``scale_qsv``, ``h264_qsv``: about 3x faster than libx264 on the user's laptop) and falls
+down, never up. ``video_encoder = "auto"`` runs everything on the Intel GPU (Quick Sync
+decode, ``scale_qsv``, ``h264_qsv``: about 3x faster than libx264 on the test laptop) and falls
 back to libx264 on the CPU when that fails or cannot be used (rotated or mixed-shape parts).
 
-A part may have a crop (the board framing, D-058): it is cut out before the scaling, in the
+A part may have a crop (the board framing): it is cut out before the scaling, in the
 same encode (``crop`` on the CPU, ``vpp_qsv`` with ``cx/cy/cw/ch`` on the GPU).
 """
 

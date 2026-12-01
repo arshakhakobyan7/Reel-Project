@@ -1,4 +1,4 @@
-"""Tests for parsing FFmpeg capability listings (T-002)."""
+"""Tests for parsing FFmpeg capability listings."""
 
 from pathlib import Path
 

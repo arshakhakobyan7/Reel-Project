@@ -1,4 +1,4 @@
-"""Download a faster-whisper speech model into models/whisper/<model> (T-302).
+"""Download a faster-whisper speech model into models/whisper/<model>.
 
 Usage:  .venv\\Scripts\\python scripts\\setup_whisper.py --model large-v3
         .venv\\Scripts\\python scripts\\setup_whisper.py --model tiny      (small test model)

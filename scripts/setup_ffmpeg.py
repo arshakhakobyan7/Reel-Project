@@ -1,6 +1,6 @@
 """Install a pinned, checksum-verified FFmpeg build into ``tools/ffmpeg`` (Windows).
 
-Reel keeps FFmpeg inside the project folder instead of installing it system-wide (D-015).
+Reel keeps FFmpeg inside the project folder instead of installing it system-wide.
 The build is the free "essentials" build by Gyan Doshi (FFmpeg is GPL-3.0 licensed),
 downloaded from its official GitHub mirror. The pinned SHA-256 was cross-checked on
 2026-11-18 against two independent sources: the GitHub release asset digest and the

@@ -1,4 +1,4 @@
-"""Unlisted YouTube publishing with checkpointed resumable uploads (T-702).
+"""Unlisted YouTube publishing with checkpointed resumable uploads.
 
 The caller serialises attempts for a job and durably saves every on_state snapshot.
 There is no server-side idempotency key: recovery searches bounded recent uploads.

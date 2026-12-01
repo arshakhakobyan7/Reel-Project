@@ -1,4 +1,4 @@
-"""Small authenticated Google JSON/media HTTP client and protected resumable state (T-702)."""
+"""Small authenticated Google JSON/media HTTP client and protected resumable state."""
 
 import base64
 import ctypes
@@ -53,7 +53,7 @@ _REASONS = _TRANSIENT | frozenset(
 
 
 class AccessTokens(Protocol):
-    """T-701 supplies valid access tokens and refreshes after invalidation."""
+    """Supplies valid access tokens and refreshes after invalidation."""
 
     def token(self) -> str: ...
 
@@ -336,7 +336,7 @@ _SESSION_AAD = b"reel-upload-session"
 
 
 class KeySessionCodec:
-    """Protect upload session URLs with AES-GCM where Windows DPAPI does not exist (T-1018).
+    """Protect upload session URLs with AES-GCM where Windows DPAPI does not exist.
 
     The random 256-bit key lives in Reel's secret store (on a Linux server the owner-only
     ``posix`` store), beside the OAuth token. So the URLs saved in the database are useless
@@ -386,7 +386,7 @@ class KeySessionCodec:
 
 
 def default_session_codec(tokens: object | None) -> SessionCodec:
-    """DPAPI on Windows; elsewhere AES-GCM with a key in the tokens' secret store (T-1018).
+    """DPAPI on Windows; elsewhere AES-GCM with a key in the tokens' secret store.
     Without a store (no tokens: dry-run) the DPAPI codec is kept: it is never used then, and it
     fails with a clear message if it is."""
     if os.name == "nt":

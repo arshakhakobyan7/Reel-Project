@@ -82,7 +82,7 @@ The token is stored as a generic credential named `Reel/google/oauth`. You can s
 - **Quota:** the YouTube Data API has a free daily quota, and uploads are its most expensive
   calls. The current numbers are on the Cloud console's **Quotas** page. When the quota is used
   up, Reel retries the next day.
-- **Private lock (R-5):** YouTube may lock videos uploaded by an API project that has not been
+- **Private lock:** YouTube may lock videos uploaded by an API project that has not been
   audited to *private*. Reel flags such a job as `youtube_not_unlisted`. The fix is Google's
   free *YouTube API Services audit* form.
 - **Turning access off:**

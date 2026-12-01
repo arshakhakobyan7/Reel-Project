@@ -1,16 +1,16 @@
-"""Stage ``import`` (T-204; FR-2, FR-4, FR-5, FR-12).
+"""Stage ``import``.
 
 1. SHA-256 of the whole file, read in chunks (cancellable). The same content under another
    name or path is a duplicate: the job is cancelled with a reference to the original.
-   A published recording is compared with the published ones (FR-4: nothing is published
-   twice). A recording that is only processed (a user's upload, T-1013) is compared only with
+   A published recording is compared with the published ones (nothing is published
+   twice). A recording that is only processed (a user's upload) is compared only with
    the same account's recordings that are in progress or ready, so another account's copy
-   never blocks it, and a cancelled, failed or deleted one is processed again (T-1015).
+   never blocks it, and a cancelled, failed or deleted one is processed again.
 2. Validation (``reel.media.ffmpeg.validate``): an unusable file fails at once, with the reason.
 3. Media information, original duration and identification (group, lesson, date) are saved.
 4. The audio track is extracted to ``data/jobs/<job id>/audio.wav`` for transcription.
 
-A lesson uploaded in several parts (D-035, T-807) is hashed as one stream, every part is
+A lesson uploaded in several parts is hashed as one stream, every part is
 checked, and the parts' audio is joined, each part cut or padded to exactly its duration so
 that the transcript's times match the video timeline of the clean stage. Group, lesson and
 date set by staff are kept; only values they left empty are filled from the file names.
@@ -210,7 +210,7 @@ class ImportStage(StageHandler):
         )
 
     def _claim_content(self, ctx: StageContext, content_hash: str) -> None:
-        """Save the hash, or cancel the job if another recording already has it (FR-4).
+        """Save the hash, or cancel the job if another recording already has it.
 
         The write lock is taken before the lookup, so two copies imported at the same time
         cannot both pass."""
@@ -234,7 +234,7 @@ class ImportStage(StageHandler):
             details = f"recording {original.id} ({job}, {original.source_path})"
             message = f"duplicate of {details}; not processed again"
             if not _may_see(session, recording, original):
-                # the uploader may not open the other account's recording (T-1015)
+                # the uploader may not open the other account's recording
                 log.info("job %s: duplicate of %s", ctx.job_id, details,
                          extra={"job_id": ctx.job_id})  # fmt: skip
                 message = "duplicate of a recording of another account; not processed again"
@@ -249,8 +249,8 @@ def own_original(
     session: Session, recording: Recording, content_hash: str, paths: ResolvedPaths
 ) -> Recording | None:
     """The same account's earlier recording of this content that is in progress, or ready
-    with its processed video still here (T-1015). A cancelled or failed one, or one whose
-    video was deleted (T-1014), does not count: the upload is processed again."""
+    with its processed video still here. A cancelled or failed one, or one whose
+    video was deleted, does not count: the upload is processed again."""
     from reel.stages.cleaning import CLEANED_FILE
 
     candidates = session.scalars(

@@ -1,4 +1,4 @@
-"""Structured logging for Reel (NFR-7).
+"""Structured logging for Reel.
 
 All outputs are fed by the standard ``logging`` module:
 
@@ -10,7 +10,7 @@ All outputs are fed by the standard ``logging`` module:
 
 ``log_context(job_id=..., stage=...)`` attaches job information to every record logged
 inside the block (in the same thread). Secret values and well-known token formats are
-masked in every output (NFR-5).
+masked in every output.
 
 Typical use::
 
@@ -75,7 +75,7 @@ def current_context() -> dict[str, Any]:
 
 
 class Redactor:
-    """Masks secret values and well-known token formats in log output (NFR-5)."""
+    """Masks secret values and well-known token formats in log output."""
 
     MIN_LENGTH = 6  # shorter values are not registered, so ordinary words are not masked
     PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (

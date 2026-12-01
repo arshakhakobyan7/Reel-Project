@@ -1,10 +1,10 @@
-"""Stage ``transcribe`` (T-302; FR-13, FR-14): the raw-timeline transcript of the lesson.
+"""Stage ``transcribe``: the raw-timeline transcript of the lesson.
 
 Reads ``data/jobs/<id>/audio.wav`` (made by import), uses the group's vocabulary as the
 recognition prompt, reports progress (seconds of audio) through the heartbeat and every 10 %
 in the job log, and stores the result as ``transcript.raw.json`` and a ``raw`` transcript row.
 
-English terms stay English (T-1010, D-062): the prompt starts with an Armenian sentence that
+English terms stay English: the prompt starts with an Armenian sentence that
 writes them in Latin letters, and the Armenian-letter spellings that are left are replaced
 (``reel.stt.terms``). The replacements are listed in the transcript's ``term_fixes``.
 """
@@ -45,7 +45,7 @@ class TranscribeStage(StageHandler):
         stt = ctx.config.settings.stt
         found = ctx.config.groups.groups.get(group) if group else None
         vocabulary = found.vocabulary if found else ""
-        # The example sentence, then the group's words, then the general ones (D-062).
+        # The example sentence, then the group's words, then the general ones.
         prompt = whisper_prompt(stt.term_example, vocabulary, stt.initial_prompt)
         try:
             transcriber = self.factory(ctx.config)

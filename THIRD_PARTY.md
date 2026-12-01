@@ -1,6 +1,6 @@
 # Third-party software
 
-Every tool, library and model Reel uses is free (D-009). This list was made from the
+Every tool, library and model Reel uses is free. This list was made from the
 installed packages' metadata and the tools' own licence files. Versions are the ones
 installed on the development PC on 2026-11-20.
 
@@ -69,7 +69,7 @@ Shipped in `assets/fonts/` with their licences (details in its README).
 | Font | Licence | Use |
 |---|---|---|
 | DejaVu Sans, DejaVu Sans Bold 2.37 | Bitstream Vera licence and public-domain changes | thumbnail text; Armenian text on the card |
-| Outfit Bold, Outfit SemiBold | SIL Open Font License 1.1 | the shared Reel thumbnail card (T-1018) |
+| Outfit Bold, Outfit SemiBold | SIL Open Font License 1.1 | the shared Reel thumbnail card |
 
 ## Models
 
@@ -84,7 +84,7 @@ Gemma may be used free of charge, but under Google's Gemma Terms of Use and its 
 Use Policy, not under an open-source licence. Generating lesson chapters is allowed under
 these terms. To use only OSI-licensed models, set `[llm] model` to such a model in Ollama, for
 example a Qwen or Mistral model with an Apache-2.0 licence. The answers are checked against
-the transcript either way (D-039, D-044).
+the transcript either way.
 
 ## Services
 
@@ -93,4 +93,4 @@ quotas. They need the academy's own accounts (`docs/setup/google.md`). No paid A
 
 ## Reel's own licence
 
-Reel's own licence has not been chosen yet. It is a question for the user (PROGRESS.md).
+Reel's own licence has not been chosen yet.

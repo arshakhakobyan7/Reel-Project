@@ -1,4 +1,4 @@
-"""Transaction-aware upsert into the interim LibraryEntry table (T-705)."""
+"""Transaction-aware upsert into the interim LibraryEntry table."""
 
 import logging
 from datetime import timedelta

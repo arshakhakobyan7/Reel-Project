@@ -50,7 +50,7 @@ def use_utf8_output() -> None:
 
     On Windows a redirected stream uses the legacy code page, which cannot encode Armenian.
     """
-    # Started without a console (pythonw.exe, e.g. by Task Scheduler, T-903): there are no
+    # Started without a console (pythonw.exe, e.g. by Task Scheduler): there are no
     # streams at all. Output then goes nowhere; the log files still get everything.
     if sys.stdout is None:
         sys.stdout = open(os.devnull, "w", encoding="utf-8")  # noqa: SIM115

@@ -1,4 +1,4 @@
-"""Loopback-only mock of the proposed Core Engine consent contract (T-601)."""
+"""Loopback-only mock of the proposed Core Engine consent contract."""
 
 import hmac
 import json

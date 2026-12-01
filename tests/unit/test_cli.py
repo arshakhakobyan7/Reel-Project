@@ -1,4 +1,4 @@
-"""Smoke tests for the package and the ``reel`` command line (T-001)."""
+"""Smoke tests for the package and the ``reel`` command line."""
 
 import subprocess
 import sys
@@ -42,7 +42,7 @@ def test_module_entry_point_runs():
 
 
 def test_without_a_console_the_output_goes_nowhere_instead_of_failing(monkeypatch, capsys):
-    """pythonw.exe (Task Scheduler, T-903) has no stdout or stderr at all."""
+    """pythonw.exe (Task Scheduler) has no stdout or stderr at all."""
     import sys
 
     from reel.cli import use_utf8_output

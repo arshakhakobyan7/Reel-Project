@@ -1,4 +1,4 @@
-"""Find, read, validate and reload the configuration files (FR-34, NFR-5, NFR-9)."""
+"""Find, read, validate and reload the configuration files."""
 
 import hashlib
 import logging
@@ -244,7 +244,7 @@ def _resolve_paths(settings: Settings, base: Path, dotenv_file: Path) -> Resolve
 
 
 class ConfigProvider:
-    """Hands out the current configuration and re-reads it when a file changes (NFR-9).
+    """Hands out the current configuration and re-reads it when a file changes.
 
     Stages call ``get()`` when they start. If an edited file is invalid, the last valid
     configuration stays in use and the problem is kept in ``last_error`` (and logged),

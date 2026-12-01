@@ -1,4 +1,4 @@
-"""Local LLM (Ollama) with structured, validated answers (T-304)."""
+"""Local LLM (Ollama) with structured, validated answers."""
 
 from reel.llm.base import (
     FakeLLM,

@@ -1,4 +1,4 @@
-"""The recording section wording changes without renaming the chapters stage (T-1017)."""
+"""The recording section wording changes without renaming the chapters stage."""
 
 import re
 import secrets

@@ -1,7 +1,6 @@
 # Changelog
 
-All notable changes to Reel. The day-by-day log is in [PROGRESS.md](PROGRESS.md), and the
-reasons for each change are in [DECISIONS.md](DECISIONS.md).
+All notable changes to Reel.
 
 ## 0.1.0 — 2026-11-20 (MVP, not yet released)
 
@@ -60,4 +59,18 @@ reasons for each change are in [DECISIONS.md](DECISIONS.md).
 
 ### Known limitations
 
-These are listed at the end of PROGRESS.md (T-1005).
+- **Slack and Classroom** are tested only against local fakes that follow the official APIs;
+  they stay in dry-run until the academy's accounts are connected.
+- **Core Engine and Academy Library** do not exist yet. Reel uses a consent file and a local
+  catalogue; their HTTP contracts are tested only against mocks (`docs/integrations/`).
+- **YouTube private lock:** videos uploaded by a Google API project that Google has not audited
+  can be locked to private. Reel flags and alerts this; the fix is Google's free audit form.
+- **No face blurring.** When a student has opted out or a status is unknown, the video is held
+  for staff, who decide. Reel never publishes such a lesson on its own.
+- **Lesson boundaries and chapters** are tuned on a few real lessons. Other teachers' phrases
+  may need additions to the phrase lists in `config/reel.toml`.
+- **The PC must stay plugged in.** Windows sleeps on a low battery or a closed lid, and no work
+  runs then. Reel keeps the PC awake only while a stage runs.
+- **Security:** there is no two-factor login, and login throttling is per process.
+- **Licences:** Gemma 3 is free under Google's Gemma Terms of Use, which is not an OSI licence
+  (it can be swapped for an Apache-2.0 model). Reel's own licence is not chosen yet.

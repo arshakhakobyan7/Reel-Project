@@ -1,4 +1,4 @@
-"""Academy Library port and interim catalogue (T-705)."""
+"""Academy Library port and interim catalogue."""
 
 from reel.library.port import (
     Chapter,

@@ -1,4 +1,4 @@
-"""Detect removable silences in one audio/video pass (T-401, D-014).
+"""Detect removable silences in one audio/video pass.
 
 Only the first audio and video streams are analysed. Audio-only media has no freeze
 intervals: absence of a picture is not evidence of a static picture. Its silences are

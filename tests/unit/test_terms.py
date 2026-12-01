@@ -1,4 +1,4 @@
-"""English programming terms in Armenian transcripts stay English (T-1010, D-062).
+"""English programming terms in Armenian transcripts stay English.
 
 The Armenian-letter spellings below are what Whisper wrote in real lessons.
 """
@@ -36,7 +36,7 @@ def fixed(text):
         ("մեր սլոտների սայզի վրա", "մեր slot-ների size-ի վրա"),
         ("թապլը", "tuple-ը"),
         ("ռեվերանսով", "reference-ով"),
-        # Seen in the T-1010 trial (2026-11-21)
+        # Seen in a trial lesson (2026-11-21)
         (
             "եթե hashable չլինեն, հեշպունթյան չի կարող",
             "եթե hashable չլինեն, hash function-ն չի կարող",

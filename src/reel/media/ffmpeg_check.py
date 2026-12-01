@@ -13,12 +13,12 @@ from pathlib import Path
 
 # Filters used by the pipeline and by the synthetic test media.
 REQUIRED_FILTERS: tuple[str, ...] = (
-    "silencedetect",  # FR-6: silences
-    "freezedetect",  # D-014: static picture
-    "loudnorm",  # FR-11: loudness normalisation
+    "silencedetect",  # silences
+    "freezedetect",  # static picture
+    "loudnorm",  # loudness normalisation
     "ebur128",  # loudness measurement in tests
-    "thumbnail",  # FR-18: representative frame
-    "trim",  # FR-10: render from the cut list
+    "thumbnail",  # representative frame
+    "trim",  # render from the cut list
     "atrim",
     "setpts",
     "asetpts",
@@ -28,7 +28,7 @@ REQUIRED_FILTERS: tuple[str, ...] = (
     "scale",
     "pad",
     "fps",
-    "testsrc2",  # T-201: synthetic test media sources
+    "testsrc2",  # synthetic test media sources
     "sine",
     "anoisesrc",
     "anullsrc",

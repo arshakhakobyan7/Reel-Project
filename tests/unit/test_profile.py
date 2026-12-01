@@ -1,4 +1,4 @@
-"""Own-account profiles, email sign-in, password sessions and admin-only cost (T-1016)."""
+"""Own-account profiles, email sign-in, password sessions and admin-only cost."""
 
 import html
 import logging

@@ -1,4 +1,4 @@
-"""Checks the real FFmpeg installed by scripts/setup_ffmpeg.py (T-002)."""
+"""Checks the real FFmpeg installed by scripts/setup_ffmpeg.py."""
 
 import json
 from pathlib import Path

@@ -1,12 +1,12 @@
-"""Worker runtime: runs pipeline stages from the job queue (T-103; NFR-3, NFR-10, FR-31).
+"""Worker runtime: runs pipeline stages from the job queue.
 
 A worker has ``workers.count`` slots (threads). A slot claims a job, runs the job's current
 stage in a separate stage thread and, while it runs:
 
 - renews the lease (heartbeat) every third of ``workers.lease_seconds``;
 - stops the stage when it runs longer than its timeout (a retryable failure); the timeout
-  counts only the time the PC was awake (D-056);
-- keeps Windows from sleeping for being idle while the stage runs (D-056);
+  counts only the time the PC was awake;
+- keeps Windows from sleeping for being idle while the stage runs;
 - stops the stage when staff cancelled the job (the heartbeat reports ``LeaseLost``);
 - stops the stage when the worker stops, and gives the job back without using an attempt.
 
@@ -52,7 +52,7 @@ SLEEP_NOTED_SECONDS = 1.0  # shorter differences between the two clocks are nois
 
 @dataclass(frozen=True)
 class Attention:
-    """A job needs staff attention (FR-33): it failed or went on hold."""
+    """A job needs staff attention: it failed or went on hold."""
 
     kind: Literal["failed", "held"]
     job: JobSnapshot
@@ -64,7 +64,7 @@ Notifier = Callable[[Attention], None]
 
 
 def log_notifier(attention: Attention) -> None:
-    """Default notifier: a warning in the logs. Slack alerts replace it in T-801."""
+    """Default notifier: a warning in the logs. The runtime replaces it with Slack alerts."""
     log.warning(
         "job %s %s at %s: %s",
         attention.job.id,
@@ -245,7 +245,7 @@ class Worker:
             self._check_budget(claim, cfg)
 
     def _check_budget(self, claim: Claim, cfg: LoadedConfig) -> None:
-        """Flag the job once when its processing time passes the budget (T-805, NFR-8)."""
+        """Flag the job once when its processing time passes the budget."""
         limit = cfg.settings.budget.max_processing_minutes
         try:
             with self.db.transaction(immediate=True) as session:

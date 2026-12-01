@@ -1,4 +1,4 @@
-"""The read-only integration API (T-806): tokens, schema, filters, paging, privacy."""
+"""The read-only integration API: tokens, schema, filters, paging, privacy."""
 
 from datetime import UTC, date, datetime, timedelta
 

@@ -1,4 +1,4 @@
-"""Persistent job queue and job state machine (T-102; ARCHITECTURE.md §4; D-028).
+"""Persistent job queue and job state machine (ARCHITECTURE.md §4).
 
 ::
 
@@ -49,7 +49,7 @@ from reel.db import (
 log = logging.getLogger("reel.queue")
 
 MAX_TEXT = 4000  # longer error texts are cut; the full traceback is in the job log
-# The identification flags and hold (T-203, T-504); kept equal to
+# The identification flags and hold; kept equal to
 # reel.ingest.identify.FLAGS by a test (imported here, it would be a cycle).
 IDENTIFICATION_FLAGS = frozenset(
     {"unknown_group", "missing_lesson_number", "ambiguous_lesson_number", "missing_date"}
@@ -85,7 +85,7 @@ class LeaseLost(QueueError):
 
 @dataclass(frozen=True)
 class RetryPolicy:
-    """Automatic retries (FR-31): wait ``base × factor^(attempt − 1)``, at most ``max``."""
+    """Automatic retries: wait ``base × factor^(attempt − 1)``, at most ``max``."""
 
     max_attempts: int = 3
     backoff_base_seconds: float = 60.0
@@ -261,7 +261,7 @@ def create_job(
 ) -> Job:
     """Create the job of a recording inside the caller's transaction.
 
-    The folder watcher (T-202) uses this to store a file, its recording and its job in one
+    The folder watcher uses this to store a file, its recording and its job in one
     transaction. Without ``by`` the job counts as created by the system.
     """
     now = now or utcnow()
@@ -315,7 +315,7 @@ class JobQueue:
         return queue
 
     def apply_settings(self, workers: WorkerSettings) -> None:
-        """Use changed settings from the next operation on (NFR-9: no restart needed)."""
+        """Use changed settings from the next operation on (no restart needed)."""
         self.policy = RetryPolicy.from_settings(workers)
         self.lease_seconds = workers.lease_seconds
 
@@ -458,9 +458,9 @@ class JobQueue:
         Expired leases are recovered first. ``stages`` limits the stages this worker can
         run. When ``heavy_limit`` jobs already run a stage from ``heavy_stages``, only
         other stages are claimed; the check and the claim are one transaction, so the limit
-        holds across processes (used by the worker runtime, T-103). Leases of the workers
+        holds across processes (used by the worker runtime). Leases of the workers
         in ``keep`` are not recovered: the caller knows they are alive, for example after
-        the PC slept longer than a lease (D-056).
+        the PC slept longer than a lease.
         """
         worker = _name(worker, "worker")
         with self._transaction() as (session, now):
@@ -562,7 +562,7 @@ class JobQueue:
                 stage=run.stage,
                 attempt=run.attempt,
                 seconds=round((now - run.started_at).total_seconds(), 3),
-                flags=list(job.flags),  # as they were then, for staff notifications (T-801)
+                flags=list(job.flags),  # as they were then, for staff notifications
             )
             return _snapshot(session, job)
 
@@ -619,7 +619,7 @@ class JobQueue:
         *,
         metrics: dict[str, Any] | None = None,
     ) -> JobSnapshot:
-        """The stage needs a staff decision: put the job on hold (e.g. consent, FR-21).
+        """The stage needs a staff decision: put the job on hold (e.g. consent).
 
         ``reason`` is a short code such as ``consent_opted_out``; ``message`` explains it.
         """
@@ -679,12 +679,12 @@ class JobQueue:
     def release(
         self, job_id: int, by: str, *, advance: bool = False, note: str = ""
     ) -> JobSnapshot:
-        """Release a job on hold (UJ-3).
+        """Release a job on hold.
 
         ``advance=False`` runs the held stage again (e.g. after staff set the group).
         ``advance=True`` accepts the stage as passed and continues with the next one
         (e.g. staff checked the video after a consent hold). Accepting a consent hold also
-        writes who released it, when and why on the job's latest consent check (audit, T-602).
+        writes who released it, when and why on the job's latest consent check (audit).
         """
         actor = _staff(by)
         with self._transaction() as (session, now):
@@ -736,7 +736,7 @@ class JobQueue:
     def discard(
         self, claim: Claim, message: str, *, metrics: dict[str, Any] | None = None
     ) -> JobSnapshot:
-        """The stage decided that the job must not go on (e.g. a duplicate recording, FR-4):
+        """The stage decided that the job must not go on (e.g. a duplicate recording):
         cancel it. Unlike ``cancel`` the decision comes from the worker, not from staff."""
         with self._transaction() as (session, now):
             job, run = self._owned(session, claim)
@@ -805,7 +805,7 @@ class JobQueue:
             return _snapshot(session, job)
 
     def rerun(self, job_id: int, by: str, stage: Stage | str, *, note: str = "") -> JobSnapshot:
-        """Run the job again from ``stage`` (FR-32). Earlier stages are not repeated.
+        """Run the job again from ``stage``. Earlier stages are not repeated.
 
         The stage must be one the job has already reached, so no stage is skipped.
         """
@@ -853,7 +853,7 @@ class JobQueue:
 
     def expire_leases_of(self, gone: Callable[[str], bool]) -> list[int]:
         """End now the leases of workers that are known to be gone, e.g. a Reel process on
-        this computer that no longer runs (T-901). Their jobs are recovered at the next
+        this computer that no longer runs. Their jobs are recovered at the next
         claim, as after an expired lease, instead of only when the lease time runs out."""
         with self._transaction() as (session, now):
             ended = []
@@ -875,7 +875,7 @@ class JobQueue:
         recording_date: date | None,
         note: str = "",
     ) -> JobSnapshot:
-        """Staff set the group, lesson number and date of a recording (D-018, UJ-4).
+        """Staff set the group, lesson number and date of a recording.
 
         The identification flags are removed, and the old and new values are written in
         the event. A job held for its identification is released: the held stage runs

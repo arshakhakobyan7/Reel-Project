@@ -1,4 +1,4 @@
-"""Generate a short synthetic lesson recording for testing (T-201).
+"""Generate a short synthetic lesson recording for testing.
 
 python scripts/make_test_media.py inbox/test.mp4
 python scripts/make_test_media.py out.mp4 --parts "moving:60:noise,static:20:silence"

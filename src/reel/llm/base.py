@@ -1,4 +1,4 @@
-"""Local LLM interface (T-304; FR-19, NFR-8) and a scripted fake for tests.
+"""Local LLM interface and a scripted fake for tests.
 
 Every request names a pydantic model: its JSON schema is sent to the LLM (structured output)
 and the answer is validated against it, so callers only ever see typed, valid values.
@@ -64,7 +64,7 @@ Answer = str | dict[str, Any] | BaseModel | Callable[[str, type[BaseModel]], Any
 
 
 class MeteredLLM(LLMClient):
-    """Counts the calls, tokens and seconds of another client (T-805, D-020: local LLMs
+    """Counts the calls, tokens and seconds of another client (local LLMs
     cost no money, so their compute time and tokens are what is tracked)."""
 
     def __init__(self, client: LLMClient) -> None:

@@ -1,4 +1,4 @@
-"""Smoke tests with the real faster-whisper ``tiny`` model (T-302).
+"""Smoke tests with the real faster-whisper ``tiny`` model.
 
 Install it first: ``.venv\\Scripts\\python scripts\\setup_whisper.py --model tiny``.
 """

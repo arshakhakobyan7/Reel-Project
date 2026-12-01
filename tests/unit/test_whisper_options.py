@@ -1,4 +1,4 @@
-"""WhisperTranscriber options and filters with a stand-in model (T-302/T-303); no real model."""
+"""WhisperTranscriber options and filters with a stand-in model (no real model)."""
 
 import os
 import wave
@@ -80,7 +80,7 @@ def test_temperature_fallback_setting(setup, fallback, expected):
 
 
 def test_the_prompt_goes_to_every_window_only_with_hotwords_on(setup):
-    # Hotwords cut the speech short in each window (D-062), so they are off by default
+    # Hotwords cut the speech short in each window, so they are off by default
     transcriber, model, audio = setup([], hotwords=True)
     transcriber.transcribe(audio, language="hy", prompt="Python, list")
     assert model.options["hotwords"] == "Python, list" and model.options["initial_prompt"] is None

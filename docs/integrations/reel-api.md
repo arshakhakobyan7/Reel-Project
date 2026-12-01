@@ -1,8 +1,7 @@
 # Reel integration API (v1)
 
 This is a read-only JSON API for the Core Engine and Academy Library teams. With it you can
-read Reel's recordings and its interim library without access to Reel's database
-(T-806, D-008, D-053).
+read Reel's recordings and its interim library without access to Reel's database.
 
 ## Access
 
@@ -108,7 +107,7 @@ This returns the list item plus:
 
 ## `GET /api/v1/library`
 
-This lists Reel's interim library catalogue: one entry per published lesson (FR-28). When
+This lists Reel's interim library catalogue: one entry per published lesson. When
 the Academy Library product is ready, Reel writes to it instead
 (`docs/integrations/academy-library.md`).
 

@@ -1,4 +1,4 @@
-"""The board framing (D-058): where the work happens, and the crop around it."""
+"""The board framing: where the work happens, and the crop around it."""
 
 import numpy as np
 import pytest
@@ -71,7 +71,7 @@ def test_the_box_is_where_the_writing_is_and_people_are_left_out():
 
 
 def test_heads_near_the_camera_at_the_bottom_edge_are_left_out():
-    """T-1002 lesson: a student's head at the bottom corner, missed by the detector, moved
+    """A real lesson: a student's head at the bottom corner, missed by the detector, moved
     between the stills and pulled the box down to the bottom."""
 
     class Heads(WorkCollector):
@@ -190,7 +190,7 @@ def test_the_union_of_boxes():
     )
 
 
-# --- the whole board (D-058, the user's correction) -----------------------------------------
+# --- the whole board -----------------------------------------
 
 
 def classroom(board_value: float, wall_value: float) -> np.ndarray:
@@ -251,7 +251,7 @@ def test_the_collector_finds_the_board_of_a_lesson():
     assert (round(board.x1 * W), round(board.y1 * H)) == (140, 75)
 
 
-# --- T-1011: a white board on a light wall, legs under a desk --------------------------------
+# --- a white board on a light wall, legs under a desk --------------------------------
 
 
 def test_legs_under_a_desk_are_left_out_even_when_they_are_much_of_the_work():

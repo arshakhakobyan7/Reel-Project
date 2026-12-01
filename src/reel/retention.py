@@ -1,4 +1,4 @@
-"""Data retention (T-902; NFR-6, D-021, D-054): disk use stays bounded.
+"""Data retention: disk use stays bounded.
 
 What is removed, from jobs that ended (Done, Failed or Cancelled) long enough ago:
 
@@ -6,20 +6,20 @@ What is removed, from jobs that ended (Done, Failed or Cancelled) long enough ag
   ``data/jobs/<id>/`` (audio, cleaned video, thumbnail, JSON files, job log). The video is on
   YouTube; a re-run from Cleaned makes them again. A Done job whose video is **not** on
   YouTube (dry-run, or the upload never went live) keeps its folder: the cleaned video there
-  is the only copy (D-057);
+  is the only copy;
 - **transcripts** (``retention.transcripts_days``, 0 = keep): the raw and clean transcript
   rows; title, description and chapters stay;
 - **unfinished uploads** older than ``working_files_days``;
-- **source recordings**: only when ``retention.delete_source_recordings`` is true (D-021),
+- **source recordings**: only when ``retention.delete_source_recordings`` is true,
   only of Done jobs whose video is on YouTube, after ``source_recordings_days``, and only
   files inside a watched folder or ``data/recordings``;
-- **a user's video that is only processed** (``retention.processed_only_days``, 0 = keep;
-  T-1014, D-066): the job's folder (the processed video the user downloads) and the uploaded
+- **a user's video that is only processed** (``retention.processed_only_days``, 0 = keep):
+  the job's folder (the processed video the user downloads) and the uploaded
   files in ``data/recordings/<upload>/``, that many days after the job ended. The user was
   told the date on the recording's page. Its title, chapters and history stay.
 
 Every removal is written as a ``cleanup`` event on the job (events themselves are never
-deleted, so their ids are never reused; note from T-801). ``reel cleanup --dry-run`` only
+deleted, so their ids are never reused). ``reel cleanup --dry-run`` only
 lists. The runtime runs the cleanup once a day.
 """
 
@@ -59,7 +59,7 @@ class Report:
     dry_run: bool
     removals: list[Removal] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
-    kept: list[str] = field(default_factory=list)  # expired, but the only copy (D-057)
+    kept: list[str] = field(default_factory=list)  # expired, but the only copy
 
     @property
     def bytes(self) -> int:
@@ -94,7 +94,7 @@ def on_youtube(job: Job) -> bool:
 
 
 def _only_copy(job: Job) -> bool:
-    """A Done job whose cleaned video exists nowhere but here (D-057)."""
+    """A Done job whose cleaned video exists nowhere but here."""
     return job.status is JobStatus.DONE and not on_youtube(job)
 
 
@@ -102,7 +102,7 @@ ONLY_COPY = "the video is not on YouTube, so this PC has the only copy"
 
 
 def keep_until(job: Job, days: int) -> datetime | None:
-    """When a user's processed video is deleted (T-1014), or None when it is kept."""
+    """When a user's processed video is deleted, or None when it is kept."""
     if not days or job.recording.publish or job.status not in ENDED:
         return None
     moment = job.finished_at or job.updated_at
@@ -129,7 +129,7 @@ def plan(
     with db.transaction() as s:
         jobs = s.scalars(select(Job).where(Job.status.in_(ENDED)).order_by(Job.id)).all()
         users = settings.processed_only_days
-        if users:  # a user's video that is only processed (T-1014)
+        if users:  # a user's video that is only processed
             for job in jobs:
                 until = keep_until(job, users)
                 if until is None or until > now:

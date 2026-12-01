@@ -1,4 +1,4 @@
-"""Values that staff type into the dashboard's forms (T-807, T-804).
+"""Values that staff type into the dashboard's forms.
 
 Both fields are plain text in the browser. A number field (``type="number"``) accepts no
 character from the Armenian keyboard layout, whose number row types letters, so the field
@@ -43,7 +43,7 @@ def parse_group(text: str, groups: GroupsFile) -> str:
 
 def ensure_group(text: str, cfg: LoadedConfig, by: str) -> str:
     """``parse_group``; a typed group that groups.toml does not have yet is added to it at
-    once, with empty IDs (D-061), so the recording does not stop for lack of a group.
+    once, with empty IDs, so the recording does not stop for lack of a group.
 
     If the file cannot be changed, the typed name is still used: the job then waits at
     Chapters with a message that names the group (``missing_group_message``)."""
@@ -86,7 +86,7 @@ def _seconds(clock: str) -> int | None:
 
 
 def parse_chapters(text: str, duration: float, settings: MetadataSettings) -> list[Chapter]:
-    """The chapters staff type for a video whose speech was not clear (T-1012), one per line:
+    """The chapters staff type for a video whose speech was not clear, one per line:
     the start in the cleaned video (as in the dashboard's player), then the title. The list
     must follow YouTube's rules. Raises ValueError with an Armenian message."""
     chapters: list[Chapter] = []
@@ -133,7 +133,7 @@ def parse_chapters(text: str, duration: float, settings: MetadataSettings) -> li
         raise ValueError(str(exc)) from exc
 
 
-# --- registration (T-1013) ---------------------------------------------------------------
+# --- registration ---------------------------------------------------------------
 
 MAX_NAME_LENGTH = 100
 MAX_EMAIL_LENGTH = 64  # the email is the account's username

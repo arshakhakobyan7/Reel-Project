@@ -1,6 +1,6 @@
-# Academy Library API — proposal (T-705)
+# Academy Library API — proposal
 
-Proposed for agreement with the Library team (D-008). All JSON is UTF-8. The real service
+Proposed for agreement with the Library team. All JSON is UTF-8. The real service
 uses HTTPS. Reel makes direct requests, rejects redirects and never puts tokens in URLs.
 
 ## Idempotent publication

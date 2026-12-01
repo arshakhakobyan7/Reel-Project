@@ -1,4 +1,4 @@
-"""The shared Reel card without FFmpeg: background, fonts, fitting, literal text (T-1018)."""
+"""The shared Reel card without FFmpeg: background, fonts, fitting, literal text."""
 
 import pytest
 

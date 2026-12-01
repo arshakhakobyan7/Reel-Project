@@ -1,6 +1,6 @@
-# Reel on a temporary Google Cloud server (T-1018, D-070)
+# Reel on a temporary Google Cloud server
 
-The user wants Reel online for a few days so that other people can try it, without the PC
+Reel can run online for a few days so that other people can try it, without the PC
 being on. The Google Cloud Free Trial ($300 credit, 90 days) pays for it. Nothing is charged
 unless the account is upgraded to a paid one. When the review is over, the VM is deleted.
 
@@ -32,13 +32,13 @@ Save any results and remove the VM and disk after grading.
 
 ## Steps
 
-1. **The user:**
+1. **In the browser:**
    - starts the Free Trial at <https://cloud.google.com/free> and gets the console's first
      project;
    - never presses "Activate full account".
 2. **On the PC:** the free Google Cloud CLI.
    - Install: `winget install Google.CloudSDK`.
-   - Then `gcloud auth login` (the user signs in in the browser) and
+   - Then `gcloud auth login` (sign in in the browser) and
      `gcloud config set project <id>`.
 3. **The VM and the firewall:**
    ```powershell

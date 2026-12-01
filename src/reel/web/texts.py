@@ -1,4 +1,4 @@
-"""Armenian texts of the staff dashboard (T-802: the user chose Armenian, D-049)."""
+"""Armenian texts of the staff dashboard."""
 
 from reel.db.enums import JobStatus, Stage
 
@@ -26,7 +26,7 @@ LOGIN_THROTTLED = "Չափազանց շատ անհաջող փորձեր։ Փոր�
 CSRF_FAILED = "Ձևի ժամկետն անցել է։ Թարմացրեք էջը և փորձեք նորից։"
 NOT_FOUND = "Էջը չի գտնվել։"
 
-# Job flags (FR-12 and the stages). An unknown code is shown as it is.
+# Job flags set by the stages. An unknown code is shown as it is.
 FLAG_LABELS: dict[str, str] = {
     "unknown_group": "Խումբն անհայտ է",
     "missing_lesson_number": "Դասի համարը չկա",
@@ -150,7 +150,7 @@ DONE_MESSAGES: dict[str, str] = {
 
 ACTION_FAILED = "Գործողությունը հնարավոր չէ այս վիճակում"
 
-# --- accounts (T-1013) -------------------------------------------------------------------
+# --- accounts -------------------------------------------------------------------
 
 ADMIN_ONLY = "Այս էջը միայն ադմինի համար է"
 REGISTER_THROTTLED = "Այս համակարգչից շատ հաշիվներ են ստեղծվել։ Փորձեք մեկ ժամից։"
@@ -166,7 +166,7 @@ ACCOUNT_MESSAGES: dict[str, str] = {
 }
 
 
-# --- the signed-in account's page (T-1016) ------------------------------------------------
+# --- the signed-in account's page ------------------------------------------------
 
 PROFILE_MESSAGES: dict[str, str] = {
     "details": "Տվյալները պահպանվեցին։",

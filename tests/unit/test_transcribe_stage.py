@@ -1,4 +1,4 @@
-"""Stage ``transcribe`` (T-302) with the fake transcriber; no speech model needed."""
+"""Stage ``transcribe`` with the fake transcriber; no speech model needed."""
 
 import json
 import logging

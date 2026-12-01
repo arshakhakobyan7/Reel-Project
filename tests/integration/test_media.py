@@ -1,4 +1,4 @@
-"""Media toolkit on generated test media (T-201): probe, validate, extract audio, runner."""
+"""Media toolkit on generated test media: probe, validate, extract audio, runner."""
 
 import re
 import subprocess

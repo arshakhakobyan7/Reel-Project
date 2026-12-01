@@ -1,4 +1,4 @@
-"""The shared Reel thumbnail: one card for every video (T-1018, the user's choice 2026-11-22).
+"""The shared Reel thumbnail: one card for every video.
 
 A diagonal gradient from the Picsart logo colour (#C209C1) to a deep violet, with soft round
 shapes on the right; on it the group name, the lesson ("Lecture 14") and "Reel", in the Outfit

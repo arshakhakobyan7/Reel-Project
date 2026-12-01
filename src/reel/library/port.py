@@ -1,4 +1,4 @@
-"""Library publication types and validation shared by both adapters (T-705)."""
+"""Library publication types and validation shared by both adapters."""
 
 import json
 import math

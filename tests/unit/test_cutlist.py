@@ -1,4 +1,4 @@
-"""Cut list and timeline mapping (T-404)."""
+"""Cut list and timeline mapping."""
 
 import pytest
 
@@ -53,7 +53,7 @@ def test_padding_keeps_some_lesson_next_to_boundary_cuts_but_not_at_the_edges():
 
 
 def test_already_shaped_removals_are_not_padded():
-    """D-040: an empty stretch shortened to 5 s must stay 5 s."""
+    """An empty stretch shortened to 5 s must stay 5 s."""
     cut_list = build_cut_list(ONE, [Cut(102.5, 197.5, "nobody")], CutSettings(padding_seconds=1))
     assert spans(cut_list)[1] == (102.5, 197.5, "remove")
 

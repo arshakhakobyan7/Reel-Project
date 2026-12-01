@@ -1,4 +1,4 @@
-"""Secret store and Google OAuth (T-701)."""
+"""Secret store and Google OAuth."""
 
 from reel.auth.google import (
     SCOPES,

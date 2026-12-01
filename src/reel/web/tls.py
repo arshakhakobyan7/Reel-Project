@@ -1,4 +1,4 @@
-"""HTTPS for the dashboard on the local network (T-1008, D-060).
+"""HTTPS for the dashboard on the local network.
 
 Reel makes its own small certificate authority (CA) and, with it, the certificate of this
 computer. Each staff computer trusts the CA once (the file ``reel-ca.crt``); after that the
@@ -7,7 +7,7 @@ browser shows the dashboard as an ordinary secure site.
 - The CA may only sign this computer's names and private network addresses (X.509 name
   constraints). Even a stolen CA key cannot be used to pose as any other site.
 - Both private keys are encrypted with a random password that is kept in the secret store
-  (Windows Credential Manager, D-047), never in a file.
+  (Windows Credential Manager), never in a file.
 - A renewal keeps the CA, so staff computers do not need to trust anything again. A new CA is
   made only when asked for, or when the CA cannot cover this computer's names any more.
 """

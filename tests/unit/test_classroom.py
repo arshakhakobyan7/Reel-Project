@@ -1,4 +1,4 @@
-"""Classroom publishing with a loopback fake, fake credentials and Armenian text (T-704)."""
+"""Classroom publishing with a loopback fake, fake credentials and Armenian text."""
 
 import copy
 import json

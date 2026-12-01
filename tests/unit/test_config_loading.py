@@ -1,4 +1,4 @@
-"""Loading, validation, environment overrides and reloading of the configuration (T-003)."""
+"""Loading, validation, environment overrides and reloading of the configuration."""
 
 import tomllib
 from pathlib import Path

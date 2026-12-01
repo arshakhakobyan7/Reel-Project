@@ -1,4 +1,4 @@
-"""The recording detail page's content (T-804; FR-30, FR-9, FR-32, UJ-3 … UJ-5)."""
+"""The recording detail page's content."""
 
 import re
 from dataclasses import dataclass, field
@@ -97,10 +97,10 @@ class Detail:
     rerun_stages: list[tuple[str, str]] = field(default_factory=list)
     cost: JobMetrics | None = None
     budget_minutes: float = 0.0
-    publish: bool = True  # False: a user's upload, only processed (T-1013)
+    publish: bool = True  # False: a user's upload, only processed
     uploader: str = ""  # who uploaded it in the dashboard
-    deleted: str = ""  # when the user's processed video was deleted (T-1014)
-    duplicate_of: int | None = None  # the job of the recording this one duplicates (T-1015)
+    deleted: str = ""  # when the user's processed video was deleted
+    duplicate_of: int | None = None  # the job of the recording this one duplicates
     duplicate_mine: bool = False  # that recording was uploaded by the same account
 
     @property
@@ -173,7 +173,7 @@ _NOT_IN_NAMES = re.compile(r'[<>:"/\\|?*\x00-\x1f]+')
 
 
 def video_path(job_id: int, data_dir: Path) -> Path | None:
-    """The cleaned video of a job (D-057), when it exists."""
+    """The cleaned video of a job, when it exists."""
     path = data_dir / "jobs" / str(int(job_id)) / CLEANED_VIDEO
     return path if path.is_file() else None
 

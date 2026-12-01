@@ -1,4 +1,4 @@
-"""Metrics, compute "cost" and the time budget (T-805), on seeded data."""
+"""Metrics, compute "cost" and the time budget, on seeded data."""
 
 import re
 from datetime import UTC, datetime, time, timedelta

@@ -1,4 +1,4 @@
-"""Deterministic metadata, chapter rules, and UTF-8 description limits (T-502)."""
+"""Deterministic metadata, chapter rules, and UTF-8 description limits."""
 
 import math
 from datetime import date

@@ -1,4 +1,4 @@
-"""LLM prompt templates stored as text files in ``config/prompts`` (FR-34, NFR-9)."""
+"""LLM prompt templates stored as text files in ``config/prompts``."""
 
 import re
 import string

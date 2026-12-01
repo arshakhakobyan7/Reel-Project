@@ -1,4 +1,4 @@
-"""The PC's sleep and Reel's work (D-056)."""
+"""The PC's sleep and Reel's work."""
 
 import sys
 import time

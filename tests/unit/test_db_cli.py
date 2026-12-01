@@ -1,4 +1,4 @@
-"""``reel db`` commands and the database line of ``reel config check`` (T-101)."""
+"""``reel db`` commands and the database line of ``reel config check``."""
 
 from pathlib import Path
 

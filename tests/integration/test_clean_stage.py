@@ -1,4 +1,4 @@
-"""Stage ``clean`` end to end on synthetic media with a scripted raw transcript (T-406)."""
+"""Stage ``clean`` end to end on synthetic media with a scripted raw transcript."""
 
 import json
 from pathlib import Path
@@ -162,7 +162,7 @@ def test_the_lesson_is_cleaned_and_the_transcript_follows(media, run_stage, kind
     assert run.metrics["parts"] == len(media[kind])
     summary = json.loads((job_dir / SUMMARY_FILE).read_text("utf-8"))
     assert summary["boundaries"]["start"]["method"] == "greeting + topic"
-    # the board framing (D-058) ran on the same pictures, one result per part
+    # the board framing ran on the same pictures, one result per part
     assert [f["part"] for f in summary["framing"]] == list(range(len(media[kind])))
     assert all(f["crop_note"] for f in summary["framing"])
     assert len(run.metrics["framing"]) == len(media[kind])

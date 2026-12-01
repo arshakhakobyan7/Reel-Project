@@ -1,4 +1,4 @@
-"""Lesson start/end detection (T-402) on scripted transcripts."""
+"""Lesson start/end detection on scripted transcripts."""
 
 from pathlib import Path
 
@@ -189,7 +189,7 @@ PARAPHRASE_ANSWERS = [
 
 
 def test_the_llm_alone_never_cuts():
-    """D-059: the line the LLM names must hold one of the configured phrases."""
+    """The line the LLM names must hold one of the configured phrases."""
     llm = FakeLLM(PARAPHRASE_ANSWERS)
     result = detect_boundaries(lesson(*PARAPHRASED), BoundarySettings(), llm=llm, prompts=PROMPTS)
     assert (result.start, result.end) == (None, None)

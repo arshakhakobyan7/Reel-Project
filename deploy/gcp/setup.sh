@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Prepare an Ubuntu 24.04 VM for Reel (T-1018, D-070). Run it as root from the project folder
+# Prepare an Ubuntu 24.04 VM for Reel. Run it as root from the project folder
 # that was copied to /opt/reel:
 #
 #   sudo bash /opt/reel/deploy/gcp/setup.sh <host name>     e.g. 34-90-12-7.sslip.io
 #
-# It installs free software only (D-009): FFmpeg and Caddy from Ubuntu, uv and Python 3.14,
+# It installs free software only: FFmpeg and Caddy from Ubuntu, uv and Python 3.14,
 # Reel in a virtual environment, the Linux build of the same Ollama release as on Windows, and
 # the models. It writes the systemd service and the Caddy site, then starts both.
 # Running it again only checks and repairs; it never replaces data/, .env or the token store.

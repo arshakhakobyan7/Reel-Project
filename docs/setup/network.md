@@ -2,7 +2,7 @@
 
 By default, the dashboard opens only on the computer that runs Reel
 (`http://127.0.0.1:8080`). This guide lets staff open it from their own computers on the
-same network, over HTTPS (T-1008, D-060).
+same network, over HTTPS.
 
 ## How it works
 

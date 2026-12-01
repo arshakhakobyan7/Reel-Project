@@ -1,4 +1,4 @@
-"""Groups mapping, prompt files and secrets (T-003)."""
+"""Groups mapping, prompt files and secrets."""
 
 import tomllib
 

@@ -1,14 +1,14 @@
-"""Stage ``clean`` (T-406; FR-6 … FR-13): the cleaned video and its transcript.
+"""Stage ``clean``: the cleaned video and its transcript.
 
-1. Lesson start and end from the raw transcript (T-402, D-039); the local LLM is started only
+1. Lesson start and end from the raw transcript; the local LLM is started only
    if the phrases are not enough, and stopped again before the heavy work.
-2. Nobody at the board for more than 10 s → 5 s (T-403, D-040), per recorded part.
-3. Silences over a static picture (T-401, D-014), per recorded part.
-4. The cut list (T-404, D-041) → ``cutlist.json``.
-5. Rendering with loudness normalisation (T-405, D-042) → ``cleaned.mp4``.
+2. Nobody at the board for more than 10 s → 5 s, per recorded part.
+3. Silences over a static picture, per recorded part.
+4. The cut list → ``cutlist.json``.
+5. Rendering with loudness normalisation → ``cleaned.mp4``.
 6. The raw transcript mapped to the cleaned timeline → ``transcript.clean.json``.
 The cut list, the clean transcript and the flags are stored together at the end; a summary of
-every analysis is kept in ``cleaning.json`` so staff can see why something was cut (UJ-5).
+every analysis is kept in ``cleaning.json`` so staff can see why something was cut.
 """
 
 import json
@@ -54,7 +54,7 @@ WEIGHTS = {"board": 0.15, "silence": 0.20, "render": 0.65}
 
 def source_files(recording: Recording) -> list[Path]:
     """The recorded files of the lesson in order: ``media_info["parts"]`` for a lesson uploaded
-    in several parts (D-035, T-807), otherwise the one source file."""
+    in several parts, otherwise the one source file."""
     parts = (recording.media_info or {}).get("parts")
     if parts:
         return [Path(part["path"]) for part in parts]
@@ -140,7 +140,7 @@ class CleanStage(StageHandler):
         cuts = boundary_cuts(boundaries, timeline.duration)
         summary: dict[str, Any] = {"boundaries": boundaries.to_dict(), "board": [], "silence": []}
 
-        # 2. Nobody at the board; the same pictures give the board framing (D-058).
+        # 2. Nobody at the board; the same pictures give the board framing.
         clock = time.monotonic()
         board = settings.cleaning.empty_board
         framing = settings.cleaning.framing

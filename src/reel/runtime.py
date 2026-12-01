@@ -1,11 +1,10 @@
-"""Reel in one process (T-901; NFR-2, NFR-3, UJ-4): the dashboard, the folder watcher, the
+"""Reel in one process: the dashboard, the folder watcher, the
 workers and the staff notifier, started and stopped together.
 
 - On start, the leases of Reel processes on this computer that no longer run are ended, so
   a job that was in progress when the computer or the process died is picked up again at
-  once from its stage (finished stages are not repeated; publications are idempotent,
-  D-048).
-- Exactly one staff notifier runs per database (note from T-801). It starts first, so on a
+  once from its stage (finished stages are not repeated; publications are idempotent).
+- Exactly one staff notifier runs per database. It starts first, so on a
   new database it marks the existing events as seen before anything new happens. The
   workers do not notify staff themselves.
 - Stopping is graceful: the dashboard stops taking requests, the watcher and the notifier
@@ -75,7 +74,7 @@ class Parts:
     watcher: bool = True
     worker: bool = True
     notifier: bool = True
-    cleanup: bool = True  # retention, once a day (T-902)
+    cleanup: bool = True  # retention, once a day
 
 
 class Runtime:
@@ -97,7 +96,7 @@ class Runtime:
         self.parts = parts or Parts()
         self.registry = registry
         self.host, self.port, self.secret = host, port, secret
-        self.tls = tls  # uvicorn's ssl_* options; None = from web.tls (T-1008)
+        self.tls = tls  # uvicorn's ssl_* options; None = from web.tls
         self.stopping = threading.Event()
         self.threads: list[threading.Thread] = []
         self.worker: Worker | None = None

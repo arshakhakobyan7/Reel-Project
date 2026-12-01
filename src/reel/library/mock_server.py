@@ -1,4 +1,4 @@
-"""Loopback-only, in-memory mock of the proposed Library contract (T-705)."""
+"""Loopback-only, in-memory mock of the proposed Library contract."""
 
 import hmac
 import json

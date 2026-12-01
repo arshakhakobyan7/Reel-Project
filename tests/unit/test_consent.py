@@ -1,4 +1,4 @@
-"""Consent adapters and contract checks using synthetic registries and loopback (T-601)."""
+"""Consent adapters and contract checks using synthetic registries and loopback."""
 
 import json
 import logging

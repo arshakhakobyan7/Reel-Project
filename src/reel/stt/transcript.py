@@ -1,4 +1,4 @@
-"""The transcript format every stage shares (T-301; FR-13, FR-14).
+"""The transcript format every stage shares.
 
 A ``Transcription`` is a language plus ordered ``Segment``s; each segment has start and end
 times in seconds, its text and (optionally) word timings. The same format is stored in the
@@ -67,7 +67,7 @@ class Segment:
     end: float
     text: str
     words: tuple[Word, ...] = ()
-    # Whisper's own confidence values, used against hallucinated text (R-4); None otherwise.
+    # Whisper's own confidence values, used against hallucinated text; None otherwise.
     avg_logprob: float | None = None
     no_speech_prob: float | None = None
 

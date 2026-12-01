@@ -1,4 +1,4 @@
-"""Representative JPEG thumbnails with literal text and checked font coverage (T-503)."""
+"""Representative JPEG thumbnails with literal text and checked font coverage."""
 
 import ctypes
 import logging
@@ -316,7 +316,7 @@ def _overlay(
     filters = [
         # Square pixels first, so a source with non-square pixels keeps its shape. Done with
         # plain scale + setsar: scale's reset_sar option does not exist in the FFmpeg 6.1 of
-        # Ubuntu 24.04, and every thumbnail failed on the Google Cloud server (T-1018).
+        # Ubuntu 24.04, and every thumbnail failed on the Google Cloud server.
         "scale=trunc(iw*sar/2)*2:ih",
         "setsar=1",
         "scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2",

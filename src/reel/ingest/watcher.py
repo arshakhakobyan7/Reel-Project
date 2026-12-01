@@ -1,4 +1,4 @@
-"""Folder watcher (T-202; FR-1, FR-2, D-024): polls the watch folders and turns every new,
+"""Folder watcher: polls the watch folders and turns every new,
 fully written recording into exactly one queued import job.
 
 A file is "fully written" when its size and modification time have not changed for
@@ -148,7 +148,7 @@ class FolderWatcher:
             source_path=str(path),
             size_bytes=row.size_bytes,
             file_modified_at=row.modified_at,
-            detected_at=row.first_seen_at,  # M-2 counts from the first sighting
+            detected_at=row.first_seen_at,  # processing time counts from the first sighting
         )
         session.add(recording)
         job = create_job(session, recording, now=now)

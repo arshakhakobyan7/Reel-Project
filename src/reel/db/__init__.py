@@ -1,4 +1,4 @@
-"""Reel database: SQLite through SQLAlchemy (T-101, D-027).
+"""Reel database: SQLite through SQLAlchemy.
 
 Typical use::
 

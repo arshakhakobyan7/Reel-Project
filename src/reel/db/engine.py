@@ -1,9 +1,9 @@
-"""SQLite connections, sessions and transactions (D-027).
+"""SQLite connections, sessions and transactions.
 
 Every connection uses WAL journaling (readers do not block the writer), enforced foreign
 keys, full synchronous commits and a busy timeout. SQLAlchemy emits BEGIN itself instead
 of the sqlite3 driver's legacy implicit transactions, so a transaction can start as
-``BEGIN IMMEDIATE``: a read-modify-write transaction (the job queue, T-102) then waits for
+``BEGIN IMMEDIATE``: a read-modify-write transaction (the job queue) then waits for
 the write lock up front instead of failing halfway with "database is locked".
 """
 

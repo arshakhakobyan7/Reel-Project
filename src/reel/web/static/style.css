@@ -1,4 +1,4 @@
-/* Reel staff dashboard: local, dark-only colour system (T-1007). */
+/* Reel staff dashboard: local, dark-only colour system. */
 :root {
   color-scheme: dark;
   scrollbar-color: var(--control-border) var(--surface);

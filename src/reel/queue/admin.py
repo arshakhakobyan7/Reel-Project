@@ -1,5 +1,5 @@
-"""Job commands for the terminal (T-901): ``reel status``, ``rerun``, ``release``, ``cancel``,
-``retry``. The actions are the dashboard's (T-804) and are audited with ``--by`` (default:
+"""Job commands for the terminal: ``reel status``, ``rerun``, ``release``, ``cancel``,
+``retry``. The actions are the dashboard's and are audited with ``--by`` (default:
 the Windows user name)."""
 
 import argparse

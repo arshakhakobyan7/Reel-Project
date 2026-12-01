@@ -1,4 +1,4 @@
-"""Library port on fixture databases and loopback-only HTTP mocks (T-705)."""
+"""Library port on fixture databases and loopback-only HTTP mocks."""
 
 import json
 import threading

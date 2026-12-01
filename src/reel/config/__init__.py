@@ -1,9 +1,9 @@
-"""Reel configuration: settings, group mapping, prompts and secrets (T-003).
+"""Reel configuration: settings, group mapping, prompts and secrets.
 
 Typical use::
 
     provider = ConfigProvider(find_config_file())
-    cfg = provider.get()                 # re-read when a file changes (NFR-9)
+    cfg = provider.get()                 # re-read when a file changes
     cfg.settings.workers.count
     cfg.groups.find("python 12")
     cfg.paths.data_dir

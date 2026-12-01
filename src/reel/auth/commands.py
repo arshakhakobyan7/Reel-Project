@@ -1,4 +1,4 @@
-"""``reel auth``: connect Reel to Google once, see the connection, remove it (T-701)."""
+"""``reel auth``: connect Reel to Google once, see the connection, remove it."""
 
 import argparse
 import sys

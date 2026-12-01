@@ -1,4 +1,4 @@
-"""End-to-end user journeys on generated recordings (T-1001; UJ-1, UJ-3, UJ-4, UJ-5).
+"""End-to-end user journeys on generated recordings.
 
 Every stage is the real one with real FFmpeg. Only the heavy or external parts are stand-ins:
 the speech model (a scripted Armenian lesson fitted to the audio), the LLM (scripted labels),

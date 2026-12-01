@@ -23,7 +23,7 @@
 <section class="grid">
   <div class="card">
     <h2>Հաշվարկային ժամանակ («ծախս»)</h2>
-    <p class="muted small">Տեղային Whisper-ը և LLM-ը գումար չեն արժենում (D-020). հաշվվում է ժամանակը և token-ները։</p>
+    <p class="muted small">Տեղային Whisper-ը և LLM-ը գումար չեն արժենում. հաշվվում է ժամանակը և token-ները։</p>
     <dl class="facts">
       <dt>Մշակման մեդիան</dt><dd>{% if m.median_processing_minutes is not none %}{{ clock(m.median_processing_minutes * 60) }}{% else %}—{% endif %}</dd>
       <dt>Whisper</dt><dd>{{ "%.1f"|format(m.whisper_hours) }} ժ</dd>

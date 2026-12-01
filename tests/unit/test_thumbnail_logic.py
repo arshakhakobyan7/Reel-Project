@@ -1,4 +1,4 @@
-"""Thumbnail wrapping, literal filter paths and cmap parsing without FFmpeg (T-503)."""
+"""Thumbnail wrapping, literal filter paths and cmap parsing without FFmpeg."""
 
 import struct
 
@@ -231,7 +231,7 @@ def test_measured_advances_distinguish_narrow_and_wide_letters():
 
 
 def test_the_frame_graph_works_with_ubuntu_ffmpeg_6_1(tmp_path):
-    # Ubuntu 24.04 ships FFmpeg 6.1, whose scale filter has no reset_sar option (T-1018).
+    # Ubuntu 24.04 ships FFmpeg 6.1, whose scale filter has no reset_sar option.
     graph = thumbnail._overlay(
         tmp_path / "f.ttf", tmp_path / "s.ttf", tmp_path / "t.txt", tmp_path / "u.txt", 2, True
     )

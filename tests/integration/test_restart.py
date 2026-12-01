@@ -1,4 +1,4 @@
-"""Kill Reel in the middle of a stage, start it again (T-901 acceptance).
+"""Kill Reel in the middle of a stage, start it again.
 
 The job must continue from the stage that was running: finished stages are not repeated and
 the publication happens once. Real processes are started and killed (TerminateProcess on

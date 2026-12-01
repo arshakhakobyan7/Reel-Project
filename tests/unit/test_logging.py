@@ -1,4 +1,4 @@
-"""Structured logging: JSON fields, job context, per-job files, redaction, rotation (T-004)."""
+"""Structured logging: JSON fields, job context, per-job files, redaction, rotation."""
 
 import io
 import json

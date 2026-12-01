@@ -1,13 +1,13 @@
-"""The cut list: one exact description of what is kept (T-404; FR-9, FR-10, FR-12).
+"""The cut list: one exact description of what is kept.
 
 All analyses report what to remove on the **raw timeline**: the parts of a lesson one after
-another (D-035). This module merges those removals into ordered keep/remove segments that cover
+another. This module merges those removals into ordered keep/remove segments that cover
 the whole timeline, and maps times between the raw and the cleaned timeline in both directions.
 
 Rules, in this order:
 1. Removals are clipped to the timeline. Only the lesson-boundary cuts are padded
    (``padding_seconds`` of the lesson is kept next to them); silence and empty-board removals are
-   already shaped by their own rules (D-014, D-040: "shortened to 5 s" stays 5 s).
+   already shaped by their own rules ("shortened to 5 s" stays 5 s).
 2. Overlapping or touching removals are merged; their reasons are joined.
 3. A removal shorter than ``min_remove_seconds`` is dropped (not worth a jump cut), unless it
    touches the start or the end of the timeline.
@@ -215,7 +215,7 @@ class CutList:
 
 
 def boundary_cuts(boundaries: LessonBoundaries, duration: float) -> list[Cut]:
-    """The removals before and after the lesson (T-402); a missing boundary cuts nothing."""
+    """The removals before and after the lesson; a missing boundary cuts nothing."""
     cuts = []
     if boundaries.start is not None and boundaries.start.seconds > 0:
         cuts.append(Cut(0.0, boundaries.start.seconds, BEFORE, pad=True))

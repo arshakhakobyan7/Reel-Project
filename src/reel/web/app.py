@@ -1,7 +1,6 @@
-"""The staff dashboard's web app: login, logout, sessions, CSRF and the start page (T-802;
-FR-30, NFR-5, D-049).
+"""The staff dashboard's web app: login, logout, sessions, CSRF and the start page.
 
-T-1013 (D-065): an admin sees every recording, the metrics and the accounts; a user who
+An admin sees every recording, the metrics and the accounts; a user who
 registered sees and changes only their own uploads, and cannot run the admin's actions
 (accept a hold for another reason, re-run a stage).
 
@@ -72,7 +71,7 @@ PERIODS = ((7, "7 օր"), (30, "30 օր"), (90, "90 օր"), (0, "Ամբողջ ժ
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; img-src 'self' data:; style-src 'self'; "
-        "script-src 'self'; connect-src 'self'; "  # only Reel's own upload.js (T-807)
+        "script-src 'self'; connect-src 'self'; "  # only Reel's own upload.js
         "form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
     ),
     "X-Frame-Options": "DENY",
@@ -101,7 +100,7 @@ class Staff:
 
     @property
     def publishes(self) -> bool:
-        """Whether this account's uploads are published, not only processed (T-1013)."""
+        """Whether this account's uploads are published, not only processed."""
         return self.is_admin or self.can_publish
 
     @classmethod
@@ -117,7 +116,7 @@ class WebState:
     throttle: LoginThrottle
     secure_cookies: bool
     templates: Jinja2Templates
-    # New accounts per client address (T-1013): a few an hour, so nobody fills the database.
+    # New accounts per client address: a few an hour, so nobody fills the database.
     registrations: LoginThrottle = field(
         default_factory=lambda: LoginThrottle(max_failures=5, window_seconds=3600)
     )
@@ -196,7 +195,7 @@ def staff(request: Request) -> Staff:
 
 
 def admin(request: Request) -> Staff:
-    """Dependency: the signed-in admin (T-1013); other accounts get "only for the admin"."""
+    """Dependency: the signed-in admin; other accounts get "only for the admin"."""
     user = staff(request)
     if not user.is_admin:
         raise StarletteHTTPException(403, texts.ADMIN_ONLY)
@@ -230,7 +229,7 @@ async def csrf_guard(request: Request) -> None:
 
 
 def _unclear(job: Job) -> bool:
-    """The job waits for staff to decide about a video whose speech was not clear (T-1012)."""
+    """The job waits for staff to decide about a video whose speech was not clear."""
     return job.status is JobStatus.ON_HOLD and job.hold_reason == SPEECH_UNCLEAR
 
 
@@ -241,7 +240,7 @@ def render(request: Request, name: str, context: dict[str, Any], status: int = 2
         "csrf": request.state.session.csrf,
         "version": __version__,
         "texts": texts,
-        "registration": state.config().settings.web.registration,  # T-1013
+        "registration": state.config().settings.web.registration,
         **context,
     }
     return state.templates.TemplateResponse(request, name, values, status_code=status)
@@ -373,7 +372,7 @@ def create_app(
         group: str = "",
         page: int = 1,
     ) -> Response:
-        """The recordings list (T-803): filters by status and group, newest first."""
+        """The recordings list: filters by status and group, newest first."""
         state = _state(request)
         cfg = state.config()
         chosen = JobStatus(status) if status in set(JobStatus) else None
@@ -418,7 +417,7 @@ def create_app(
             "groups": sorted(cfg.groups.groups, key=str.casefold),
             "video": detail.video_path(job_id, cfg.paths.data_dir) is not None,
             "on_youtube": on_tube,
-            "keep_days": days,  # a user's processed video is kept this long (T-1014)
+            "keep_days": days,  # a user's processed video is kept this long
             "keep_until": views.local_text(until, ZoneInfo(cfg.settings.schedule.timezone)),
             "chapters_text": chapters_text,
             "speech_unclear": SPEECH_UNCLEAR,
@@ -446,7 +445,7 @@ def create_app(
     def recording(
         request: Request, job_id: int, user: Annotated[Staff, Depends(staff)], done: str = ""
     ) -> Response:
-        """The detail page of one recording (T-804)."""
+        """The detail page of one recording."""
         reachable(request, job_id, user)
         return detail_page(request, job_id, message=texts.DONE_MESSAGES.get(done))
 
@@ -498,7 +497,7 @@ def create_app(
     def publish(
         request: Request, job_id: int, user: Annotated[Staff, Depends(staff)], note: Note = ""
     ) -> Response:
-        """The speech was not clear (T-1012): publish the video as it is, without chapters."""
+        """The speech was not clear: publish the video as it is, without chapters."""
         reachable(request, job_id, user)
         with _state(request).db.transaction() as s:
             job = s.get(Job, job_id)
@@ -520,7 +519,7 @@ def create_app(
         request: Request, job_id: int, user: Annotated[Staff, Depends(staff)],
         chapters: Annotated[str, Form(max_length=20000)] = "",
     ) -> Response:  # fmt: skip
-        """The speech was not clear (T-1012): staff set the chapters, then the video goes on to
+        """The speech was not clear: staff set the chapters, then the video goes on to
         be published with them. A mistake in the list shows the page again with the text."""
         reachable(request, job_id, user)
         state = _state(request)
@@ -568,7 +567,7 @@ def create_app(
             number = parse_lesson(lesson)
             day = date.fromisoformat(recorded) if recorded.strip() else None
             cfg = _state(request).config()
-            # A new group goes into groups.toml only for an account that publishes (T-1013).
+            # A new group goes into groups.toml only for an account that publishes.
             if user.publishes:
                 name = ensure_group(group, cfg, by)
             else:
@@ -607,7 +606,7 @@ def create_app(
     def metrics_page(
         request: Request, user: Annotated[Staff, Depends(admin)], days: int = 30
     ) -> Response:
-        """The PRD success metrics and the compute "cost" (T-805)."""
+        """The success metrics and the compute "cost"."""
         found = summary(request, days)
         recent = sorted(found.jobs_detail, key=lambda job: -job.job_id)[: views.PAGE_SIZE]
         with _state(request).db.transaction() as s:

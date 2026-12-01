@@ -1,4 +1,4 @@
-"""Renderer and loudness normalisation on real FFmpeg output (T-405)."""
+"""Renderer and loudness normalisation on real FFmpeg output."""
 
 import subprocess
 from pathlib import Path
@@ -86,7 +86,7 @@ def test_the_cut_list_is_rendered_exactly(parts, tmp_path):
     assert durations["video"] == pytest.approx(cut_list.final_duration, abs=FRAME)
     assert durations["audio"] == pytest.approx(durations["video"], abs=FRAME)
     info = probe(FFPROBE, result.path)
-    assert (info.width, info.height) == (320, 240)  # never scaled up (D-037)
+    assert (info.width, info.height) == (320, 240)  # never scaled up
     assert info.video_codec == "h264" and info.audio_codec == "aac"
     assert loudness(result.path) == pytest.approx(AUDIO.loudness_target_lufs, abs=1)
     assert result.loudness["result"]["normalization_type"] in {"linear", "dynamic"}
@@ -181,7 +181,7 @@ def test_the_graph_trims_each_part_and_joins_in_order(parts):
     assert "scale_qsv=w=320:h=240" in gpu
 
 
-# --- the board framing (D-058) ----------------------------------------------------------------
+# --- the board framing ----------------------------------------------------------------
 
 
 @pytest.fixture(scope="module")

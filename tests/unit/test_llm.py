@@ -1,4 +1,4 @@
-"""LLM interface, Ollama client against a local mock server, FakeLLM (T-304)."""
+"""LLM interface, Ollama client against a local mock server, FakeLLM."""
 
 import json
 import socket

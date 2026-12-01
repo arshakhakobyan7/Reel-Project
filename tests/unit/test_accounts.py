@@ -1,4 +1,4 @@
-"""Accounts (T-1013, D-065): registration, what a user sees and may do, and the admin's
+"""Accounts: registration, what a user sees and may do, and the admin's
 account pages."""
 
 import json
@@ -215,7 +215,7 @@ def test_a_users_own_video_is_only_processed_and_can_be_downloaded(site):
 
 
 def test_the_page_says_until_when_a_users_video_is_kept_and_when_it_went(site):
-    """T-1014: a user's processed video is deleted 30 days after it is ready."""
+    """A user's processed video is deleted 30 days after it is ready."""
     client, _ = register(site)
     assert "Մշակված տեսանյութը կպահվի 30 օր" in client.get("/upload").text
     me = account(site.db, "anna.p@example.com").id
@@ -402,7 +402,7 @@ def test_the_admin_sees_who_uploaded_a_recording(site):
 
 
 def test_a_duplicate_says_why_without_another_accounts_details(site):
-    """T-1015: the page tells why a video was not processed again."""
+    """The page tells why a video was not processed again."""
     client, _ = register(site)
     me = account(site.db, "anna.p@example.com").id
     admins = add_job(site.db, group="Python 12", lesson=1, status=JobStatus.DONE, stage=Stage.POST)

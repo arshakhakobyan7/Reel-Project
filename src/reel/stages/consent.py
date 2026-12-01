@@ -1,10 +1,10 @@
-"""Stage ``consent`` (T-602; FR-20 … FR-22, UJ-3, C-3, D-019, D-046): nothing is published
+"""Stage ``consent``: nothing is published
 for a lesson unless every student of the group consented.
 
 - Every check is stored as a ``consent_checks`` row (time, provider, group, the students' ids
   and statuses only, result, message) — the audit trail.
 - Passed → the job continues to upload.
-- A student opted out, or a status is unknown (counts as opted out, D-019) → On hold
+- A student opted out, or a status is unknown (counts as opted out) → On hold
   (``consent_opted_out`` / ``consent_unknown``) and a staff notification. Staff decide:
   release "accept" (``advance=True``: continues to upload; their name, time and note are written
   on the check row), release "check again" (the stage runs again), or cancel (nothing is

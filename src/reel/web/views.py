@@ -1,4 +1,4 @@
-"""What the dashboard pages show, read from the database (T-803; FR-30, FR-12)."""
+"""What the dashboard pages show, read from the database."""
 
 import math
 from dataclasses import dataclass
@@ -117,7 +117,7 @@ def recordings_page(
     configured_groups: tuple[str, ...] = (),
     owner: int | None = None,
 ) -> ListPage:
-    """One page of the recordings list. ``owner``: only that account's uploads (T-1013)."""
+    """One page of the recordings list. ``owner``: only that account's uploads."""
     counts = {each: 0 for each in JobStatus}
     totals = select(Job.status, func.count()).join(Recording, Job.recording_id == Recording.id)
     if owner is not None:

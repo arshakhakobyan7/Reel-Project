@@ -1,4 +1,4 @@
-"""Schema version: create, inspect, open, upgrade, back up (T-101, D-027)."""
+"""Schema version: create, inspect, open, upgrade, back up."""
 
 import hashlib
 import sqlite3
@@ -219,14 +219,14 @@ def test_backup_of_a_database_in_use(db, tmp_path):
     assert query(first, "SELECT value FROM app_meta WHERE key = 'k'") == [("v",)]
 
 
-# --- version 1 -> 2 (T-1013): accounts get roles; recordings their uploader -----------------
+# --- version 1 -> 2: accounts get roles; recordings their uploader -----------------
 
 UPLOAD = '{"staff": {"by": "anna", "source": "upload"}}'
 FOLDER = '{"group": "folder"}'
 
 
 def version_1(path: Path) -> None:
-    """A database as Reel made it before T-1013 (the schema taken from a real one)."""
+    """A database with schema version 1 (the schema taken from a real one)."""
     schema = (Path(__file__).parent / "schema_v1.sql").read_text(encoding="utf-8")
     moment = "2026-11-18 18:00:00.000000"
     with closing(sqlite3.connect(path)) as connection:
@@ -290,7 +290,7 @@ def test_version_1_is_upgraded_to_roles_and_uploaders(tmp_path):
 
 
 def test_version_2_keeps_the_hash_of_a_video_only_processed_apart(tmp_path):
-    """T-1015: a user's recording does not hold the unique (published) hash any more."""
+    """A user's recording does not hold the unique (published) hash any more."""
     path = tmp_path / "old.db"
     version_1(path)
     upgrade_database(path, expected_version=2)

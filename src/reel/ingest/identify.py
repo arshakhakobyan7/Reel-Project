@@ -1,4 +1,4 @@
-"""Group, lesson number and date of a recording (T-203; FR-3, D-018).
+"""Group, lesson number and date of a recording.
 
 Convention: ``<watched folder>/<group folder>/<file>``. The group is the folder name (letter
 case, spaces, ``_`` and ``-`` ignored; aliases in groups.toml), the lesson number comes from
@@ -7,7 +7,7 @@ the file name through ``ingest.lesson_number_patterns``, and the date from the f
 ``schedule.timezone``.
 
 Nothing here raises for unexpected names: what cannot be found becomes a flag. The job still
-runs the heavy stages and holds before Chapters until staff fill the value in (D-018).
+runs the heavy stages and holds before Chapters until staff fill the value in.
 """
 
 import os

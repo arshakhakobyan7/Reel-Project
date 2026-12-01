@@ -1,4 +1,4 @@
-"""The shared Reel card rendered by FFmpeg (T-1018)."""
+"""The shared Reel card rendered by FFmpeg."""
 
 import subprocess
 from pathlib import Path

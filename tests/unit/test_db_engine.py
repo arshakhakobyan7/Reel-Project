@@ -1,4 +1,4 @@
-"""Connections and transactions (T-101, D-027): WAL, foreign keys, locks, rollback."""
+"""Connections and transactions: WAL, foreign keys, locks, rollback."""
 
 import sqlite3
 import threading

@@ -1,8 +1,8 @@
-"""English programming terms in Armenian transcripts (T-1010, D-062).
+"""English programming terms in Armenian transcripts.
 
 Told that the speech is Armenian, Whisper writes the English words a lecturer uses in
 Armenian letters, and differently each time: "hash table" came out as "հեշտեբլ", "հեշտեպլ"
-and "հեշ թե բլ" in one lesson. The user's rule: the terms stay English. Two steps:
+and "հեշ թե բլ" in one lesson. The rule: the terms stay English. Two steps:
 
 1. ``whisper_prompt`` builds the prompt for the first 30-second window: an Armenian sentence
    that writes such terms in Latin letters, then the vocabulary. Sent to every window
@@ -24,7 +24,7 @@ from dataclasses import replace
 
 from reel.stt.transcript import Transcription
 
-# The spellings were taken from real lessons (T-1002, T-1009). A spelling with spaces matches
+# The spellings were taken from real lessons. A spelling with spaces matches
 # the same words with or without spaces between them. Latin spellings fix Latin-letter misses.
 TERMS: dict[str, tuple[str, ...]] = {
     "dictionary": ("դիկշ", "դիքշ", "դիկշնարի", "դիքշնարի", "diction"),
