@@ -1,4 +1,4 @@
-"""The staff dashboard: FastAPI with server-rendered Armenian pages (T-802 …)."""
+"""The staff dashboard: FastAPI with server-rendered Armenian pages."""
 
 from reel.web.app import create_app
 

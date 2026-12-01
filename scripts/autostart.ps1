@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Start Reel automatically when this Windows user signs in (T-903, D-055).
+    Start Reel automatically when this Windows user signs in.
 
 .DESCRIPTION
     Registers a Task Scheduler task for the current user that runs

@@ -1,4 +1,4 @@
-"""Import stage (T-204) with real FFmpeg, synthetic recordings and the worker runtime."""
+"""Import stage with real FFmpeg, synthetic recordings and the worker runtime."""
 
 import hashlib
 import shutil
@@ -208,7 +208,7 @@ def test_a_rerun_of_import_is_safe(env):
 
 
 def add_parts(env: Env, paths: list[Path], **identity) -> int:
-    """Queue a lesson in parts the way an upload does (T-807)."""
+    """Queue a lesson in parts the way an upload does."""
     with env.db.transaction() as s:
         recording = Recording(
             source_path=str(paths[0]),
@@ -267,7 +267,7 @@ def test_a_part_that_is_not_a_video_fails_the_lesson(env):
     assert job.status is JobStatus.FAILED and "part 02.mp4" in job.last_error
 
 
-# --- T-1015: a user's upload is compared only with the same account's recordings ----------
+# --- a user's upload is compared only with the same account's recordings ----------
 
 
 def person(env: Env, name: str, role: str = "user", can_publish: bool = False) -> int:
@@ -306,7 +306,7 @@ def test_a_users_upload_is_not_a_duplicate_of_another_accounts_video(env):
         assert (recording.content_hash, recording.processed_hash) == (None, digest)
         assert recording.duplicate_of_id is None
     assert env.job(published)[1].content_hash == digest
-    # what is published is still published once (FR-4), whatever the users uploaded
+    # what is published is still published once, whatever the users uploaded
     again = env.add(copy_of(env, first, "admin"), owner=admin)
     env.run()
     job, recording = env.job(again)
@@ -335,7 +335,7 @@ def test_a_user_uploading_the_same_file_again(env):
     video = env.cfg.paths.data_dir / "jobs" / str(original) / "cleaned.mp4"
     video.write_bytes(b"v")
     assert upload_again("while-ready")[0].status is JobStatus.CANCELLED
-    # its video was deleted after 30 days (T-1014): processed again
+    # its video was deleted after 30 days: processed again
     video.unlink()
     job, recording = upload_again("after-deletion")
     assert (job.stage, job.status, recording.duplicate_of_id) == (
@@ -351,7 +351,7 @@ def test_a_user_uploading_the_same_file_again(env):
 
 def test_a_user_is_not_told_about_another_accounts_recording(env):
     admin = person(env, "admin", role="admin")
-    vahe = person(env, "vahe", can_publish=True)  # publishes, so FR-4 applies to him
+    vahe = person(env, "vahe", can_publish=True)  # publishes: compared with all published
     first = lesson(env, "Python 12/Lecture 1.mp4")
     env.add(first, owner=admin)
     env.run()

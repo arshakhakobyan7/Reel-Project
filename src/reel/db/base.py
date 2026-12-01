@@ -1,4 +1,4 @@
-"""Declarative base and column types shared by all Reel tables (D-027)."""
+"""Declarative base and column types shared by all Reel tables."""
 
 import json
 from datetime import UTC, datetime

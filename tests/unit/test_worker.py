@@ -1,4 +1,4 @@
-"""Worker runtime (T-103) with dummy stages: order, retries, holds, the heavy-stage limit,
+"""Worker runtime with dummy stages: order, retries, holds, the heavy-stage limit,
 timeouts, staff cancel, graceful stop and the ``reel worker`` command."""
 
 import threading
@@ -372,8 +372,8 @@ def test_a_stage_that_runs_too_long_is_stopped_and_counted_as_a_failure(setup, w
 
 
 def test_time_the_pc_slept_is_not_counted_as_stage_time(setup, workers, monkeypatch):
-    """T-1002: a laptop slept for ten hours during a stage, and the stage was stopped as
-    timed out when the PC woke. Only awake time counts now (D-056)."""
+    """A laptop slept for ten hours during a stage, and the stage was stopped as
+    timed out when the PC woke. Only awake time counts now."""
     cfg, db, queue = setup()
     (job_id,) = add_jobs(db, queue, 1, Stage.TRANSCRIBE)
     monkeypatch.setattr(power, "awake_clock", lambda: 1000.0)  # the PC "sleeps" throughout
@@ -519,9 +519,9 @@ def test_reel_worker_runs_every_pipeline_stage(setup, project, capsys):
     assert main(worker_args(project, "--until-idle")) == 0
     err = capsys.readouterr().err
     assert "worker started: 3 slot(s), heavy-stage limit 1" in err
-    assert "no implementation yet" not in err  # all stages exist since T-706
+    assert "no implementation yet" not in err  # all stages exist
     assert "worker stopped" in err
-    # The real import stage (T-204) ran: the test job has no file, so it failed.
+    # The real import stage ran: the test job has no file, so it failed.
     assert "the recording no longer exists" in err
     assert queue.get(job_id).status is JobStatus.FAILED
     assert (project / "logs" / "reel-worker.jsonl").is_file()

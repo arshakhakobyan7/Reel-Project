@@ -1,4 +1,4 @@
-"""Speech to text: the shared transcript format and the transcriber interface (T-301)."""
+"""Speech to text: the shared transcript format and the transcriber interface."""
 
 from reel.stt.base import (
     LESSON_MARKS,

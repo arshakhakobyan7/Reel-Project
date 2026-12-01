@@ -1,4 +1,4 @@
-"""Empty-board stretches (T-403, D-040): the timeline logic, no FFmpeg."""
+"""Empty-board stretches: the timeline logic, no FFmpeg."""
 
 import pytest
 

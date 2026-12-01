@@ -1,4 +1,4 @@
-"""HTTPS for the dashboard on the local network (T-1008, D-060).
+"""HTTPS for the dashboard on the local network.
 
 The handshakes are real: Python's OpenSSL checks the chain, the names and the CA's name
 constraints the same way a browser does.

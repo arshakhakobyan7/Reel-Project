@@ -1,4 +1,4 @@
-"""Upload routes of the dashboard (T-807; D-035, D-051).
+"""Upload routes of the dashboard.
 
 ``GET /upload`` is the form. The browser script (``static/upload.js``) talks to a small JSON
 API, sending the CSRF token in the ``X-CSRF-Token`` header:
@@ -9,7 +9,7 @@ API, sending the CSRF token in the ``X-CSRF-Token`` header:
 - ``POST /uploads/<id>/finish``: create the recording and its job;
 - ``DELETE /uploads/<id>``: give up.
 
-T-1013: an upload belongs to the account that started it; only it (or an admin) can go on
+An upload belongs to the account that started it; only it (or an admin) can go on
 with it. The recording is published only when the account may publish; otherwise it is
 only processed, and a group it names is not added to groups.toml.
 """
@@ -89,7 +89,7 @@ def install(app: FastAPI, *, staff: Callable, render: Callable, state: Callable)
         context = {
             "groups": sorted(cfg.groups.groups, key=str.casefold) if user.publishes else [],
             "publishes": user.publishes,
-            "keep_days": cfg.settings.retention.processed_only_days,  # T-1014
+            "keep_days": cfg.settings.retention.processed_only_days,
             "extensions": ",".join(cfg.settings.ingest.extensions),
             "max_gb": cfg.settings.web.upload_max_gb,
             "chunk_bytes": CHUNK_BYTES,

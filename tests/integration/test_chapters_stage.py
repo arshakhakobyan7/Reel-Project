@@ -1,4 +1,4 @@
-"""Stage ``chapters`` end to end with a scripted LLM and a synthetic cleaned video (T-504)."""
+"""Stage ``chapters`` end to end with a scripted LLM and a synthetic cleaned video."""
 
 from pathlib import Path
 
@@ -161,7 +161,7 @@ def test_missing_identification_holds_then_completes_after_release(setup):
     assert (job.status, job.hold_reason, row) == (JobStatus.ON_HOLD, "identification", None)
     assert "group and lesson number" in job.hold_message
     assert attention.kind == "held" or "hold" in attention.kind
-    # Staff set the group and the lesson number and release the job (UJ-3).
+    # Staff set the group and the lesson number and release the job.
     with db.transaction() as s:
         recording = s.get(Job, job_id).recording
         recording.group_name, recording.lesson_number = "Python 12", 3
@@ -180,7 +180,7 @@ def test_an_unknown_group_is_held_too(setup):
     assert 'The group "Nobody 99" is not in config/groups.toml' in job.hold_message
 
 
-# --- T-1012: the speech is not clear -------------------------------------------------------
+# --- the speech is not clear -------------------------------------------------------
 
 SILENT = Transcription("hy", (), "fake")  # the microphone was off: nothing was recognised
 
@@ -226,7 +226,7 @@ def test_the_check_can_be_turned_off(setup):
 def test_a_video_only_processed_needs_no_group_in_groups_toml(setup):
     cfg, db, job_id, _ = setup(group="Իմ խումբը")
     with db.transaction() as s:
-        s.get(Job, job_id).recording.publish = False  # a user's upload (T-1013)
+        s.get(Job, job_id).recording.publish = False  # a user's upload
     assert work(cfg, db) == []
     job, row = load(db, job_id)
     assert (job.stage, job.status) == (Stage.CONSENT, JobStatus.QUEUED)

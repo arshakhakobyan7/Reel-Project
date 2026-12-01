@@ -1,7 +1,7 @@
 # Fonts
 
 `DejaVuSans.ttf` and `DejaVuSans-Bold.ttf` from DejaVu Fonts 2.37 (covers Armenian and Latin),
-used for thumbnail titles (T-503). Free licence (Bitstream Vera / public domain changes):
+used for thumbnail titles. Free licence (Bitstream Vera / public domain changes):
 see `DejaVu-LICENSE.txt`.
 
 Source: https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip

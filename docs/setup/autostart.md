@@ -1,7 +1,7 @@
 # Starting Reel automatically (Windows)
 
 You can make Reel start by itself on this PC, so it runs without anyone starting it by
-hand (T-903). `reel serve` runs every part of Reel in one process: the dashboard, the
+hand. `reel serve` runs every part of Reel in one process: the dashboard, the
 folder watcher, the workers, staff alerts and the daily cleanup.
 
 ## Install
@@ -39,7 +39,7 @@ Check that Reel runs:
   stores no password. Lock the screen instead of signing out. Reel keeps working while the
   screen is locked.
 - **After a crash:** if Reel or the PC stopped in the middle of a job, the next start
-  continues the job from its stage (D-052).
+  continues the job from its stage.
 
 ## Stop or remove
 
@@ -65,11 +65,11 @@ powershell -ExecutionPolicy Bypass -File scripts\autostart.ps1 install -Argument
 
 The plan offered an optional Dockerfile for Linux. It is not provided:
 
-- Reel keeps its Google token in Windows Credential Manager (D-047), and it protects the
-  YouTube upload session with Windows DPAPI (T-702). On Linux, Reel has only its
+- Reel keeps its Google token in Windows Credential Manager, and it protects the
+  YouTube upload session with Windows DPAPI. On Linux, Reel has only its
   development file store for secrets, which is not safe for real use.
 - Rendering uses Intel Quick Sync on this PC.
-- Docker is not installed here, and it is not needed (D-009).
+- Docker is not installed here, and it is not needed.
 
 If Reel ever has to run on a Linux server, it first needs a Linux secret store. That would be
 a new task.

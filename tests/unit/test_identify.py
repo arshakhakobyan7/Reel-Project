@@ -1,4 +1,4 @@
-"""Group, lesson number and date identification (T-203), table-driven."""
+"""Group, lesson number and date identification, table-driven."""
 
 import os
 from datetime import UTC, date, datetime

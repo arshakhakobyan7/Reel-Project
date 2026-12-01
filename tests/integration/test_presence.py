@@ -1,4 +1,4 @@
-"""Board check on real FFmpeg output (T-403, D-040).
+"""Board check on real FFmpeg output.
 
 Synthetic videos stand in for the camera: red = "somebody at the board", grey = empty. A fake
 detector reads the colour, so these tests check sampling, picture times, decoding modes and

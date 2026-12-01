@@ -1,4 +1,4 @@
-"""Tables and models (T-101): every entity round-trips; constraints protect the data."""
+"""Tables and models: every entity round-trips; constraints protect the data."""
 
 from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo

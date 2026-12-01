@@ -1,4 +1,4 @@
-"""Data retention with a fake clock (T-902): only expired things go; dry-run only lists."""
+"""Data retention with a fake clock: only expired things go; dry-run only lists."""
 
 import json
 import threading
@@ -161,7 +161,7 @@ def test_source_recordings_are_deleted_only_when_enabled(project, write_config):
                                  (recent, source), (multi, parts[0])):  # fmt: skip
                 s.get(Job, job_id).recording.source_path = str(path)
             s.get(Job, multi).recording.media_info = {"parts": [{"path": str(p)} for p in parts]}
-        assert cleanup(env.db, env.cfg, now=NOW).removals == []  # off by default (D-021)
+        assert cleanup(env.db, env.cfg, now=NOW).removals == []  # off by default
         env.configure("[retention]\ndelete_source_recordings = true\nsource_recordings_days = 90\n")
         report = cleanup(env.db, env.cfg, now=NOW)
         assert {r.detail for r in report.removals} == {
@@ -173,7 +173,7 @@ def test_source_recordings_are_deleted_only_when_enabled(project, write_config):
 
 
 def test_a_done_video_that_is_not_on_youtube_is_kept(project, write_config):
-    """D-057: while publishing is dry-run, the cleaned video here is the only copy."""
+    """While publishing is dry-run, the cleaned video here is the only copy."""
     env = Env(project, write_config, "[retention]\ndelete_source_recordings = true\n")
     with env.db:
         live = env.job(JobStatus.DONE, 400)
@@ -242,7 +242,7 @@ def test_the_recording_page_survives_a_removed_thumbnail(env):
         assert s.scalar(select(func.count()).select_from(Recording)) == 1
 
 
-# --- T-1014: a user's video that is only processed goes after 30 days -----------------------
+# --- a user's video that is only processed goes after 30 days -----------------------
 
 
 def user_job(env, status, days, *, parts=1):
@@ -266,7 +266,7 @@ def test_a_users_processed_video_and_uploaded_files_go_after_30_days(env):
     fresh, fresh_upload = user_job(env, JobStatus.DONE, 29)
     failed, failed_upload = user_job(env, JobStatus.FAILED, 40)
     held, held_upload = user_job(env, JobStatus.ON_HOLD, 400)
-    preview = env.job(JobStatus.DONE, 400, transcripts=False, youtube="dry-run")  # D-057 still
+    preview = env.job(JobStatus.DONE, 400, transcripts=False, youtube="dry-run")  # kept too
     report = cleanup(env.db, env.cfg, now=NOW)
     assert {r.detail for r in report.removals} == {
         f"job {old} processed video", f"job {old} uploaded files {old_upload.name}",
@@ -312,7 +312,7 @@ def test_only_files_reel_received_are_deleted_with_a_users_video(env):
         f"job {upload_job} processed video", f"job {upload_job} uploaded files {upload.name}",
         f"job {watched} processed video", f"job {stray} processed video",
     ])  # fmt: skip
-    # no "source" removal on top, and the watched original stays (D-021)
+    # no "source" removal on top, and the watched original stays
     assert source.is_file() and loose.is_file() and not upload.exists()
 
 

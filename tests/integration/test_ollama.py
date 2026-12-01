@@ -1,4 +1,4 @@
-"""Live smoke test with the project's own Ollama and the configured model (T-304).
+"""Live smoke test with the project's own Ollama and the configured model.
 
 Install first: ``.venv\\Scripts\\python scripts\\setup_ollama.py --pull <model>``.
 """

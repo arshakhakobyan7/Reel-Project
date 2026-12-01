@@ -1,4 +1,4 @@
-"""Stages ``upload`` and ``post`` with fake YouTube, Slack and Classroom services (T-706)."""
+"""Stages ``upload`` and ``post`` with fake YouTube, Slack and Classroom services."""
 
 from datetime import UTC, date, datetime
 

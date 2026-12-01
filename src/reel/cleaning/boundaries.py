@@ -1,4 +1,4 @@
-"""Lesson start and end on the raw timeline (T-402; FR-7, D-005, R-1).
+"""Lesson start and end on the raw timeline.
 
 The lecturer's own words mark the lesson. In the first ``start_search_minutes`` Reel looks
 for greetings ("բարև ձեզ", ...) and topic openers ("այսօր կխոսենք", ...); in the last
@@ -11,9 +11,9 @@ recognition errors.
   opener after it). Otherwise the LLM (``use_llm``) is asked for the line where the lecturer
   greets or announces the start; teaching and recaps are not such a line.
   A topic opener alone is not enough: in the real sample lesson the recording starts with a
-  20-minute recap and "այսօր անցնելու ենք ..." comes only after it (T-402).
+  20-minute recap and "այսօր անցնելու ենք ..." comes only after it.
 - End: the last closing phrase ends the lesson at the end of its segment; otherwise the LLM.
-- The LLM only confirms, it never decides alone (D-059, the user's rule): the line it names
+- The LLM only confirms, it never decides alone: the line it names
   must hold one of the configured phrases. A recording often starts right when the teaching
   starts, with no greeting at all; on such a recording the small local model once named an
   ordinary teaching line ("now let's take an example") as a greeting, and 2:48 of the lesson
@@ -174,7 +174,7 @@ def _llm_judge(
 ) -> tuple[int | None, str]:
     """``keep_last``: when the window has more text than the LLM gets, keep its last lines (the
     end of a lesson) instead of its first ones. The named line must hold one of ``phrases``
-    (score ≥ ``threshold``), or the answer is rejected (D-059)."""
+    (score ≥ ``threshold``), or the answer is rejected."""
     phrases = tuple(phrases)
     lines, size = [], 0
     for index in reversed(indices) if keep_last else indices:

@@ -1,4 +1,4 @@
-"""Slack publisher on a mocked HTTP layer and loopback server, never real Slack (T-703)."""
+"""Slack publisher on a mocked HTTP layer and loopback server, never real Slack."""
 
 import io
 import json

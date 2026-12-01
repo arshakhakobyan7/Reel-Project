@@ -1,4 +1,4 @@
-"""Job queue and state machine (T-102): every transition, invalid transitions, backoff,
+"""Job queue and state machine: every transition, invalid transitions, backoff,
 crash recovery, and concurrent claimers (threads and separate processes)."""
 
 import json
@@ -340,7 +340,7 @@ def test_cancel(queue, db, state):
 
 
 def test_rerun_from_the_failed_stage_does_not_repeat_earlier_stages(queue, db):
-    """UJ-4: a stage fails, the cause is fixed, staff re-run from that stage."""
+    """A stage fails, the cause is fixed, staff re-run from that stage."""
     job_id = new_job(queue)
     for _ in range(2):  # import and transcribe succeed
         queue.complete(queue.claim("w1"))
@@ -359,7 +359,7 @@ def test_rerun_from_the_failed_stage_does_not_repeat_earlier_stages(queue, db):
 
 
 def test_rerun_of_a_done_job_from_an_earlier_stage(queue, db):
-    """UJ-5: a wrong cut is reported; staff change settings and re-run from cleaning."""
+    """A wrong cut is reported; staff change settings and re-run from cleaning."""
     job_id = new_job(queue)
     run_to_done(queue)
     job = queue.rerun(job_id, "anna", "clean")
@@ -388,7 +388,7 @@ def test_rerun_of_a_cancelled_job(queue):
 
 
 def test_expired_lease_is_recovered_and_the_job_later_completes(queue, db, clock):
-    """A worker crashes mid-stage; the job is given back and finishes later (NFR-2)."""
+    """A worker crashes mid-stage; the job is given back and finishes later."""
     job_id = new_job(queue)
     crashed = queue.claim("worker-1")
     clock.advance(299)
@@ -426,8 +426,8 @@ def test_claim_recovers_expired_leases_by_itself(queue, clock):
 
 
 def test_leases_of_workers_known_to_be_alive_are_not_recovered(queue, clock):
-    """After the PC slept longer than a lease, the worker's own running job stays its own
-    (D-056); a lease of any other worker is still recovered."""
+    """After the PC slept longer than a lease, the worker's own running job stays its own;
+    a lease of any other worker is still recovered."""
     first, second = new_job(queue), new_job(queue)
     queue.claim("pc-1")
     queue.claim("pc-2")

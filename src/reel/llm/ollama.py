@@ -1,4 +1,4 @@
-"""Ollama client and local server (T-304; D-004, NFR-8).
+"""Ollama client and local server.
 
 ``OllamaClient`` uses the chat API with streaming (``check()`` runs between chunks, and a
 long answer never hits the read timeout while tokens keep coming) and with the answer's JSON

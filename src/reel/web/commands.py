@@ -1,5 +1,5 @@
-"""``reel serve`` (the staff dashboard), ``reel user`` (staff accounts) (T-802) and
-``reel cert`` (the HTTPS certificate, T-1008)."""
+"""``reel serve`` (the staff dashboard), ``reel user`` (staff accounts) and
+``reel cert`` (the HTTPS certificate)."""
 
 import argparse
 import getpass
@@ -67,7 +67,7 @@ def register(commands: argparse._SubParsersAction) -> None:
     add.add_argument("--password-stdin", action="store_true", help="read the password from stdin")
     add.add_argument(
         "--admin", action="store_true",
-        help="an admin: sees every recording and the accounts (T-1013); else a user whose "
+        help="an admin: sees every recording and the accounts; else a user whose "
         "uploads are only processed",
     )  # fmt: skip
     add.set_defaults(handler=run_user_add)
@@ -239,7 +239,7 @@ def _loopback(host: str) -> bool:
 
 
 def run_serve(args: argparse.Namespace) -> int:
-    """Reel in one process: dashboard, watcher, workers, staff notifier (T-901)."""
+    """Reel in one process: dashboard, watcher, workers, staff notifier."""
     import time
 
     from reel.queue.commands import stop_on_signals

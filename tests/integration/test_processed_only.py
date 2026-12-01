@@ -1,5 +1,4 @@
-"""A user's upload that is only processed: nothing is checked for consent, uploaded or posted
-(T-1013, D-065)."""
+"""A user's upload that is only processed: nothing is checked for consent, uploaded or posted."""
 
 from sqlalchemy import func, select
 

@@ -1,4 +1,4 @@
-"""Folder watcher (T-202) with temporary folders and a fake clock."""
+"""Folder watcher with temporary folders and a fake clock."""
 
 import os
 from datetime import UTC, datetime, timedelta
@@ -71,7 +71,7 @@ def test_a_stable_file_is_queued_once(env):
         recording = s.scalars(select(Recording)).one()
         assert recording.source_path == str(lesson)
         assert recording.size_bytes == 1000
-        assert recording.detected_at == T0  # first sighting, for M-2
+        assert recording.detected_at == T0  # first sighting, for the metrics
         assert recording.job.id == job_id
         row = s.scalars(select(SeenFile)).one()
         assert (row.state, row.recording_id) == (SeenFileState.QUEUED, recording.id)

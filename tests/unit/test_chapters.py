@@ -1,4 +1,4 @@
-"""Chapter generation (T-501) with a scripted LLM."""
+"""Chapter generation with a scripted LLM."""
 
 from pathlib import Path
 

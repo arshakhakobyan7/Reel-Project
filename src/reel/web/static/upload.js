@@ -1,4 +1,4 @@
-// Reel: resumable upload of a lesson's files (T-807). Plain JavaScript, no libraries.
+// Reel: resumable upload of a lesson's files. Plain JavaScript, no libraries.
 // Each file goes in pieces (PUT .../files/<n>?offset=...). After a dropped connection the
 // script asks the server how much arrived and continues from there. If the page was
 // closed, choosing the same files again resumes the same upload (remembered in this

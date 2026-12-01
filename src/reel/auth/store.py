@@ -1,8 +1,8 @@
-"""Where OAuth tokens are kept (T-701; NFR-5, R-7).
+"""Where OAuth tokens are kept.
 
 - ``WindowsCredentialStore``: Windows Credential Manager (generic credentials, encrypted by
   Windows for the signed-in user), through ``advapi32`` with ``ctypes`` — no extra package.
-- ``PosixSecretStore``: an owner-only JSON file on a Linux server (T-1018): the folder is
+- ``PosixSecretStore``: an owner-only JSON file on a Linux server: the folder is
   0700 and the file 0600, and a file that others may read or that another user owns is
   refused, as ``ssh`` does with keys.
 - ``FileSecretStore``: a JSON file for development only; every use logs a warning.
@@ -109,7 +109,7 @@ class FileSecretStore(SecretStore):
 
 class PosixSecretStore(SecretStore):
     """An owner-only JSON file for a Linux (or macOS) server, where there is no Credential
-    Manager (T-1018). Only the account that runs Reel may read it."""
+    Manager. Only the account that runs Reel may read it."""
 
     name = "posix"
 

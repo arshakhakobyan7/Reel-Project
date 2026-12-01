@@ -1,11 +1,11 @@
-"""Frame the board: the picture is zoomed to where the lesson's work happens (D-058).
+"""Frame the board: the picture is zoomed to where the lesson's work happens.
 
-The user's rule: the video's edges come close to the board, with a small margin. A
+The rule: the video's edges come close to the board, with a small margin. A
 classroom may have a whiteboard, a projector screen, or a whole wall to write on, so Reel
 does not look for a board's shape. It looks for where the work leaves traces during the
 lesson: writing appears or is wiped, slides change. The outermost traces give the box.
 
-How, on the pictures of the board check (about one per second, 416 px wide, T-403):
+How, on the pictures of the board check (about one per second, 416 px wide):
 
 1. People are masked out: every person the detector sees, enlarged a little.
 2. Every ``window_seconds`` the masked pictures are reduced to their per-pixel median: a
@@ -21,14 +21,14 @@ How, on the pictures of the board check (about one per second, 416 px wide, T-40
    traces closer than ``GROUP_RADIUS`` form a group, and groups with less than
    ``KEEP_SHARE`` of all the work are left out. Writing is never trimmed away inside a kept
    group: a cut-off word is worse than a little more room.
-5. The whole board is kept (the user's rule, D-058): starting from the work box, the
+5. The whole board is kept: starting from the work box, the
    surface it was written on (its brightness, taken from the unwritten parts of the work box)
    is followed outwards, row by row and column by column, while it covers most of the span.
    Thin gaps (the rails between sliding panels) are crossed; thin dark poles and legs cover
    too little of a row to pull the box along.
 6. When the surface is as bright as the wall around it (a white board on a light wall), it
-   runs over nearly the whole width or height. Then the board's frame is looked for instead
-   (T-1011): the nearest long edge line above and below the work, how far those lines run to
+   runs over nearly the whole width or height. Then the board's frame is looked for instead:
+   the nearest long edge line above and below the work, how far those lines run to
    the sides, and the outermost long upright edge within that run (the board's side, not a
    rail between panels). Without such lines, a surface that fills the picture both ways is
    the room, and only the work box is used.
@@ -233,7 +233,7 @@ def board_box(
         x0, y0, x1, y1 = x0n, y0n, x1n, y1n
     wide = (x1 - x0) >= SURFACE_TOO_BIG * width
     tall = (y1 - y0) >= SURFACE_TOO_BIG * height
-    if wide or tall:  # the surface ran over the wall: look for the board's frame (T-1011)
+    if wide or tall:  # the surface ran over the wall: look for the board's frame
         lines = frame_lines(background, box)
         if lines is not None:
             return lines, f"board frame lines (surface {colour:.0f} like the room {room:.0f})"
@@ -281,7 +281,7 @@ def frame_lines(
     background: np.ndarray, box: tuple[int, int, int, int]
 ) -> tuple[int, int, int, int] | None:
     """The board's frame around the work ``box`` (pixels) from the long edge lines of the
-    still picture, or None when no line runs above and below the work (T-1011)."""
+    still picture, or None when no line runs above and below the work."""
     height, width = background.shape
     x0, y0, x1, y1 = box
     across = _thick(np.abs(np.diff(background, axis=0)) > LINE_STEP, 0)  # between y and y + 1
@@ -390,7 +390,7 @@ class WorkCollector:
         details: dict[str, Any] = {"analysis_size": [self.width, self.height]}
         bottom = _touching_bottom(solid)
         if bottom.any():
-            # Apart: no work in the rows just above them (legs under a desk, T-1011). Then
+            # Apart: no work in the rows just above them (legs under a desk). Then
             # the whole strip from their top down goes, with the bits not touching them.
             top = int(np.flatnonzero(bottom.any(axis=1))[0])
             near = max(0, top - round(BOTTOM_GAP * self.height))

@@ -1,10 +1,10 @@
-"""Local speech recognition with faster-whisper (T-302; FR-14, R-4, D-002).
+"""Local speech recognition with faster-whisper.
 
 faster-whisper (MIT) runs Whisper models with CTranslate2 on the CPU (int8 by default). The
 model files live in ``<models_dir>/whisper/<model>`` (``scripts/setup_whisper.py`` downloads
 them once); at run time nothing is downloaded. Loaded models are kept for the next job.
 
-Settings that reduce invented text (R-4): Silero VAD skips non-speech, the previous window's
+Settings that reduce invented text: Silero VAD skips non-speech, the previous window's
 text is not fed back (``condition_on_previous_text=False``, which stops repetition loops),
 long silences inside a window are skipped (``hallucination_silence_threshold``), and runs of
 the same segment text repeated more than twice are dropped.
@@ -136,7 +136,7 @@ class WhisperTranscriber(Transcriber):
             "task": "transcribe",
             "beam_size": stt.beam_size,
             # initial_prompt reaches only the first window, because condition_on_previous_text
-            # is off; hotwords reach every window but cut the speech short there (D-062).
+            # is off; hotwords reach every window but cut the speech short there.
             "initial_prompt": None if stt.hotwords else (prompt or None),
             "hotwords": (prompt or None) if stt.hotwords else None,
             "condition_on_previous_text": False,

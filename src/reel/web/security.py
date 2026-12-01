@@ -1,4 +1,4 @@
-"""Passwords, signed session cookies, CSRF tokens and login throttling (T-802; NFR-5, D-049).
+"""Passwords, signed session cookies, CSRF tokens and login throttling.
 
 Only the Python standard library is used:
 

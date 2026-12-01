@@ -1,4 +1,4 @@
-"""Chapters from the clean transcript (T-501; FR-15, FR-19, R-3, D-044).
+"""Chapters from the clean transcript.
 
 The local model (gemma3:4b) is small and the transcript has recognition errors, so the model
 is used only where it is needed and every answer is checked against the transcript:
@@ -15,7 +15,7 @@ is used only where it is needed and every answer is checked against the transcri
    phrase when there is one (seen on the real lesson: «այսօր մենք անցնելու ենք …» at 19:17).
 4. **Titles:** the LLM writes one short title per chapter from the labels of its windows; a title
    with words that are not in those labels or the text is replaced by the best label.
-5. The list is checked with YouTube's rules (``reel.metadata.text.check_chapters``, T-502).
+5. The list is checked with YouTube's rules (``reel.metadata.text.check_chapters``).
    If no valid list can be made, the video gets no chapters and the job the flag
    ``chapters_not_generated``.
 """
@@ -400,7 +400,7 @@ def generate_chapters(
 def topic_summary(result: ChapterResult, *, limit: int = 5, prefix: str = "Թեմաներ՝ ") -> str:
     """A short line about the lesson's topics for the description, Slack and Classroom: the
     chapter titles, or the most frequent checked window labels when there are no chapters.
-    Built from already checked texts, so nothing new is invented (FR-16)."""
+    Built from already checked texts, so nothing new is invented."""
     if result.chapters:
         topics = [c.title for c in result.chapters]
     else:

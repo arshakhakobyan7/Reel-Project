@@ -1,4 +1,4 @@
-"""The recording detail page and the staff actions (T-804)."""
+"""The recording detail page and the staff actions."""
 
 import re
 from datetime import date, timedelta
@@ -106,7 +106,7 @@ def full_job(site):
             {"start": 5000.0, "end": 5400.0, "action": "remove", "reason": "silence"},
             {"start": 5400.0, "end": 7723.0, "action": "keep", "reason": "lesson"},
             {"start": 7723.0, "end": 9672.0, "action": "remove",
-             "reason": "nobody at the board for 1949 s (D-040)"},
+             "reason": "nobody at the board for 1949 s"},
         ]))  # fmt: skip
         s.add(Transcript(job_id=job_id, kind=TranscriptKind.CLEAN, language="hy", text="...",
                          segments=[{"start": 0.0, "end": 4.0, "text": "Բարև ձեզ"},
@@ -157,7 +157,7 @@ def test_the_detail_page_shows_the_whole_story(site):
     assert "Գրատախտակի մոտ ոչ ոք չկա՝ 32:29" in html
     assert "18:40</span> Բառարաններ" in html and "Python 12 · Դաս 14 · Բառարաններ" in html
     assert f'src="/recordings/{job_id}/thumbnail"' in html
-    # the transcript is not shown any more (the user, 2026-11-20, D-061)
+    # the transcript is not shown any more
     assert "Բարև ձեզ" not in html and "ցուցակներ" not in html
     assert 'class="transcript"' not in html and "մաքրված տեսանյութի ժամանակներով" not in html
     assert 'href="https://www.youtube.com/watch?v=abc"' in html

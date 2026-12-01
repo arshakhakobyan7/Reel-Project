@@ -1,4 +1,4 @@
-"""Idempotent Academy Library PUT client using the standard library (T-705)."""
+"""Idempotent Academy Library PUT client using the standard library."""
 
 import json
 import logging

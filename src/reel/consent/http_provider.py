@@ -1,4 +1,4 @@
-"""Core Engine JSON consent client using urllib only (T-601)."""
+"""Core Engine JSON consent client using urllib only."""
 
 import logging
 import math
@@ -42,7 +42,7 @@ class HttpConsentProvider(ConsentProvider):
     """Treat auth errors and all unexpected HTTP/JSON results as unreachable.
 
     A structured 404 group_not_found is unknown. Valid student evidence is mapped by
-    D-019, never by a server-supplied approval flag. Redirects/proxies are disabled.
+    Reel's own rules, never by a server-supplied approval flag. Redirects/proxies are disabled.
     """
 
     name = "http"

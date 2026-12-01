@@ -1,4 +1,4 @@
-"""Schema version of the Reel database: create, inspect, upgrade, back up (D-027).
+"""Schema version of the Reel database: create, inspect, upgrade, back up.
 
 - ``init_database`` creates the database with the current schema and a random
   ``instance_id``. Running it again on an initialised database does nothing.
@@ -44,7 +44,7 @@ class Migration:
 
 
 def _accounts_and_owners(connection: Connection) -> None:
-    """Version 2 (T-1013): roles and contact details of the accounts; who uploaded a
+    """Version 2: roles and contact details of the accounts; who uploaded a
     recording and whether it is published. The accounts so far were all staff with every
     right, so they become admins; uploads made so far are linked to their accounts."""
     for statement in (
@@ -68,7 +68,7 @@ def _accounts_and_owners(connection: Connection) -> None:
 
 
 def _processed_hashes(connection: Connection) -> None:
-    """Version 3 (T-1015): a recording that is only processed keeps its hash apart from the
+    """Version 3: a recording that is only processed keeps its hash apart from the
     published ones, so the same file of another account is not taken for a duplicate."""
     for statement in (
         "ALTER TABLE recordings ADD COLUMN processed_hash VARCHAR(64)",

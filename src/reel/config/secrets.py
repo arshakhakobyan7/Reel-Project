@@ -1,6 +1,6 @@
-"""Secrets come only from environment variables or the ``.env`` file, never from TOML (NFR-5).
+"""Secrets come only from environment variables or the ``.env`` file, never from TOML.
 
-T-701 adds the operating-system secret store (Windows Credential Manager) for OAuth tokens.
+OAuth tokens are kept in the operating-system secret store instead (``reel.auth``).
 """
 
 from collections.abc import Mapping

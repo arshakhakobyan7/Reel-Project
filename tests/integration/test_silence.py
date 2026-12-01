@@ -1,4 +1,4 @@
-"""Real FFmpeg detection on 29 seconds of synthetic 320x240 media (T-401)."""
+"""Real FFmpeg detection on 29 seconds of synthetic 320x240 media."""
 
 import time
 from pathlib import Path

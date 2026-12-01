@@ -1,4 +1,4 @@
-"""The recordings list of the dashboard (T-803)."""
+"""The recordings list of the dashboard."""
 
 import re
 from datetime import timedelta

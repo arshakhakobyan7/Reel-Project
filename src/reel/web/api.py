@@ -1,4 +1,4 @@
-"""Read-only integration API for the other teams' products (T-806; FR-28, D-008, D-053).
+"""Read-only integration API for the other teams' products.
 
 ``/api/v1/recordings``, ``/api/v1/recordings/{id}`` and ``/api/v1/library`` answer JSON to a
 request with ``Authorization: Bearer <token>``, where the token is one of

@@ -1,4 +1,4 @@
-r"""Download the person detector used by the board check (T-403, D-040) into models/person.
+r"""Download the person detector used by the board check into models/person.
 
 Usage:
   .venv\Scripts\python scripts\setup_person_model.py               # yolox_tiny (default)
@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from reel.cleaning.presence import MODELS, model_path  # noqa: E402
 from setup_ffmpeg import download, verify_checksum  # noqa: E402
 
-NOTICE = """Person detector for Reel's board check (T-403, D-040).
+NOTICE = """Person detector for Reel's board check.
 YOLOX by Megvii, Apache License 2.0: https://github.com/Megvii-BaseDetection/YOLOX
 Files: {files}
 """

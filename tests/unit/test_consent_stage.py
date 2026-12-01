@@ -1,4 +1,4 @@
-"""Stage ``consent``: every outcome, holds, staff decisions and the audit rows (T-602)."""
+"""Stage ``consent``: every outcome, holds, staff decisions and the audit rows."""
 
 import json
 from datetime import date
@@ -129,7 +129,7 @@ def test_a_student_without_consent_holds_the_job_until_staff_accept(setup, resul
     assert attention.job.id == job_id
     work(cfg, db, lambda cfg: Scripted(result), upload)  # the worker leaves it alone
     assert upload.ran == []
-    # Staff checked the video and accept it (UJ-3): recorded on the check row.
+    # Staff checked the video and accept it: recorded on the check row.
     JobQueue(db).release(job_id, "anna", advance=True, note="the student is not in the video")
     work(cfg, db, lambda cfg: Scripted(result), upload)
     job, (check,) = state(db, job_id)

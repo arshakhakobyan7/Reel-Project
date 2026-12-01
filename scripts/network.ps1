@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Let staff computers on the local network reach Reel's dashboard (T-1008, D-060).
+    Let staff computers on the local network reach Reel's dashboard.
 
 .DESCRIPTION
     allow   adds an inbound Windows Firewall rule for Reel's port (TCP). By default it applies

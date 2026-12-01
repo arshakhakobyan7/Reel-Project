@@ -90,7 +90,7 @@ def run_checks(
             add(
                 "warn",
                 f"consent registry {show(p.consent_file)} not found: every recording will be "
-                "held for staff review before upload (D-019)",
+                "held for staff review before upload",
             )
     else:
         add("info", f"consent comes from the Core Engine at {s.consent.http_base_url}")
@@ -110,7 +110,7 @@ def run_checks(
     add("info", f"Academy Library: {library}")
 
     # A video without a playlist is still uploaded (flag youtube_no_playlist), and groups
-    # typed in the dashboard start with empty IDs (D-061): a warning. Slack and Classroom
+    # typed in the dashboard start with empty IDs: a warning. Slack and Classroom
     # cannot post without their channel or course: an error.
     group_ids = (
         (

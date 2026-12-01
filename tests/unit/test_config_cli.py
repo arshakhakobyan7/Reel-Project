@@ -1,4 +1,4 @@
-"""``reel config check | init | show`` and the checks behind them (T-003)."""
+"""``reel config check | init | show`` and the checks behind them."""
 
 import json
 import os

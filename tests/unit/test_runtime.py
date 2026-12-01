@@ -1,4 +1,4 @@
-"""Reel in one process, dead-process leases, and the job commands (T-901)."""
+"""Reel in one process, dead-process leases, and the job commands."""
 
 import os
 import socket

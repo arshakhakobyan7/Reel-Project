@@ -1,4 +1,4 @@
-"""YouTube publishing and Google transport against a local fake service (T-702)."""
+"""YouTube publishing and Google transport against a local fake service."""
 
 import copy
 import hashlib
@@ -681,7 +681,7 @@ def test_initially_expired_saved_session_checks_marker_before_a_replacement(fake
     assert fake.count("GET", "/api/channels") == 2
 
 
-# --- T-1018: AES-GCM upload state where DPAPI does not exist (a Linux server) -------------
+# --- AES-GCM upload state where DPAPI does not exist (a Linux server) -------------
 
 
 def test_key_codec_crash_resume_works_in_a_new_publisher_with_the_same_store(fake, upload):

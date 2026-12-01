@@ -1,6 +1,5 @@
-"""Pipeline stage implementations. They are added task by task: import (T-204),
-transcribe (T-302), clean (T-406), chapters (T-504), consent (T-602), upload and post
-(T-706)."""
+"""Pipeline stage implementations. They are added task by task: import,
+transcribe, clean, chapters, consent, upload and post."""
 
 from reel.queue.stage import StageRegistry
 from reel.stages.chapters import ChaptersStage

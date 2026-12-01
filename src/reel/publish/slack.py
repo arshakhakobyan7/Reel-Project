@@ -1,4 +1,4 @@
-"""Slack publishing with metadata recovery and no database access (T-703).
+"""Slack publishing with metadata recovery and no database access.
 
 External ids are ``channel:ts``. Retries must use the same channel/job/instance identity.
 History failures never trigger a blind new post. The caller serialises attempts for a
@@ -314,7 +314,7 @@ class SlackPost:
             raise SlackError("invalid_job_id", retryable=False)
 
     def metadata(self) -> dict[str, Any]:
-        """Include the optional DB instance namespace required by D-027."""
+        """Include the optional database instance id, so ids from two databases never clash."""
         payload: dict[str, Any] = {"job_id": self.job_id}
         if self.instance_id is not None:
             payload["instance_id"] = self.instance_id
@@ -373,7 +373,7 @@ class SlackPublisher:
 
     History must be readable and pagination complete before creating a new message.
     At the page bound an error is raised instead of risking a duplicate. Scheduling,
-    persistence and serialisation across workers belong to T-706.
+    persistence and serialisation across workers belong to the post stage.
     """
 
     def __init__(
@@ -442,7 +442,7 @@ class SlackPublisher:
     def publish(self, post: SlackPost, previous: str | None = None) -> SlackResult:
         """Render offline or update/recover/post live, then fetch a permalink.
 
-        A permalink failure carries external_id on SlackError so T-706 can save the
+        A permalink failure carries external_id on SlackError so the post stage can save the
         already committed message id even though the publication is not yet complete.
         """
         text = render_message(self._settings.message_template, post)

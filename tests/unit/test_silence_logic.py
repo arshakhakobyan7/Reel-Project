@@ -1,4 +1,4 @@
-"""Pure detection logic and command construction, without FFmpeg (T-401)."""
+"""Pure detection logic and command construction, without FFmpeg."""
 
 from dataclasses import FrozenInstanceError, replace
 from pathlib import Path

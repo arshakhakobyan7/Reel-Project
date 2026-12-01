@@ -1,4 +1,4 @@
-"""The raw transcript on the cleaned timeline (T-406)."""
+"""The raw transcript on the cleaned timeline."""
 
 import pytest
 

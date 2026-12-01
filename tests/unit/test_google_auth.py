@@ -1,4 +1,4 @@
-"""Secret store and Google OAuth with a fake Google (T-701). No network, no real account."""
+"""Secret store and Google OAuth with a fake Google. No network, no real account."""
 
 import base64
 import hashlib

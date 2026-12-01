@@ -1,4 +1,4 @@
-"""The cleaned video on the recording page (D-057): a player, Range requests, a download."""
+"""The cleaned video on the recording page: a player, Range requests, a download."""
 
 from types import SimpleNamespace
 

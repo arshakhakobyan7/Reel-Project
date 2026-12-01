@@ -1,6 +1,6 @@
-"""Tables for the PRD entities (§8.2), the job queue, the folder watcher and staff (T-101).
+"""Tables for the main entities, the job queue, the folder watcher and staff.
 
-| PRD entity    | Table(s)                                            |
+| Entity        | Table(s)                                            |
 |---------------|-----------------------------------------------------|
 | Recording     | ``recordings``                                      |
 | Job           | ``jobs`` + ``stage_runs`` (stage timestamps, errors) |
@@ -8,11 +8,11 @@
 | Transcript    | ``transcripts`` (raw and clean timeline)            |
 | VideoMetadata | ``video_metadata``                                  |
 | ConsentCheck  | ``consent_checks``                                  |
-| Publication   | ``publication_targets``, one row per target (FR-29) |
+| Publication   | ``publication_targets``, one row per target |
 
-Plus ``job_events`` (audit), ``library_entries`` (interim Academy Library, D-008),
+Plus ``job_events`` (audit), ``library_entries`` (interim Academy Library),
 ``seen_files`` (watcher state), ``staff_users`` (dashboard login) and the bookkeeping
-tables ``schema_versions`` and ``app_meta``. Conventions are in D-027.
+tables ``schema_versions`` and ``app_meta``.
 """
 
 import math
@@ -55,7 +55,7 @@ _USERNAME = re.compile(r"[\w.@+-]{2,64}")
 # idempotency tags on YouTube/Slack) uses AUTOINCREMENT, so SQLite never reuses an id
 # after a row is deleted.
 _NO_ID_REUSE = {"sqlite_autoincrement": True}
-ROLE_ADMIN, ROLE_USER = "admin", "user"  # T-1013
+ROLE_ADMIN, ROLE_USER = "admin", "user"
 
 
 def _created() -> Mapped[datetime]:
@@ -94,7 +94,7 @@ def _number(value: Any) -> bool:
 
 
 def validate_segments(segments: Any) -> list[dict[str, Any]]:
-    """Check the shape of a cut list (FR-9): ordered, non-overlapping, each with a reason."""
+    """Check the shape of a cut list: ordered, non-overlapping, each with a reason."""
     if not isinstance(segments, list):
         raise ValueError("segments must be a list")
     actions = {action.value for action in CutAction}
@@ -123,7 +123,7 @@ def validate_segments(segments: Any) -> list[dict[str, Any]]:
 
 
 class Recording(Base):
-    """A lesson recording found in a watched folder (PRD Recording)."""
+    """A lesson recording found in a watched folder."""
 
     __tablename__ = "recordings"
     __table_args__ = (
@@ -140,17 +140,17 @@ class Recording(Base):
     source_path: Mapped[str] = mapped_column(String(1024))
     size_bytes: Mapped[int] = mapped_column(BigInteger)
     file_modified_at: Mapped[datetime | None]
-    # SHA-256 of the file (FR-4). Empty until the import stage has hashed the file; unique
+    # SHA-256 of the file. Empty until the import stage has hashed the file; unique
     # once set, so the same content can never be published twice. Only published recordings
-    # set it (T-1015).
+    # set it.
     content_hash: Mapped[str | None] = mapped_column(String(64), unique=True)
-    # T-1015: the SHA-256 of a recording that is only processed. Not unique: another account
+    # The SHA-256 of a recording that is only processed. Not unique: another account
     # may upload the same file; it is compared only with the same account's recordings.
     processed_hash: Mapped[str | None] = mapped_column(String(64), index=True)
     duplicate_of_id: Mapped[int | None] = mapped_column(
         ForeignKey("recordings.id", ondelete="SET NULL")
     )
-    # T-1013: the account that uploaded it in the dashboard (None: a watched folder), and
+    # The account that uploaded it in the dashboard (None: a watched folder), and
     # whether it is published (YouTube, Slack, Classroom, Library) or only processed.
     uploaded_by_id: Mapped[int | None] = mapped_column(
         ForeignKey("staff_users.id", ondelete="SET NULL"), index=True
@@ -159,11 +159,11 @@ class Recording(Base):
     group_name: Mapped[str | None] = mapped_column(String(200))
     lesson_number: Mapped[int | None]
     recording_date: Mapped[date | None]
-    # Where group, lesson number and date came from, e.g. {"group": "folder"} (T-203).
+    # Where group, lesson number and date came from, e.g. {"group": "folder"}.
     identification: Mapped[dict[str, Any]] = mapped_column(JSON_VALUE, default=dict)
     original_duration_seconds: Mapped[float | None]
     media_info: Mapped[dict[str, Any] | None] = mapped_column(JSON_VALUE)  # ffprobe summary
-    detected_at: Mapped[datetime] = mapped_column(default=utcnow)  # first seen (M-2 start)
+    detected_at: Mapped[datetime] = mapped_column(default=utcnow)  # first seen (metrics start here)
     created_at: Mapped[datetime] = _created()
     updated_at: Mapped[datetime] = _updated()
 
@@ -183,7 +183,7 @@ class Recording(Base):
 
 
 class SeenFile(Base):
-    """Folder watcher state for one file path (FR-1, FR-2)."""
+    """Folder watcher state for one file path."""
 
     __tablename__ = "seen_files"
     __table_args__ = (CheckConstraint("size_bytes >= 0", name="size_not_negative"),)
@@ -210,7 +210,7 @@ class SeenFile(Base):
 
 
 class Job(Base):
-    """Processing of one recording through the pipeline (PRD Job; FR-5)."""
+    """Processing of one recording through the pipeline."""
 
     __tablename__ = "jobs"
     __table_args__ = (
@@ -220,21 +220,21 @@ class Job(Base):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    # One job per recording; re-runs reuse the job (FR-32).
+    # One job per recording; re-runs reuse the job.
     recording_id: Mapped[int] = mapped_column(
         ForeignKey("recordings.id", ondelete="CASCADE"), unique=True
     )
     stage: Mapped[Stage] = mapped_column(enum_type(Stage), default=Stage.IMPORT)
     status: Mapped[JobStatus] = mapped_column(enum_type(JobStatus), default=JobStatus.QUEUED)
     attempts: Mapped[int] = mapped_column(default=0)  # attempts of the current stage
-    next_attempt_at: Mapped[datetime | None]  # retry backoff (FR-31)
+    next_attempt_at: Mapped[datetime | None]  # retry backoff
     lease_owner: Mapped[str | None] = mapped_column(String(200))
     lease_expires_at: Mapped[datetime | None]
     hold_reason: Mapped[str | None] = mapped_column(String(64))  # short code
     hold_message: Mapped[str | None] = mapped_column(Text)
     last_error: Mapped[str | None] = mapped_column(Text)
-    # Things staff should look at, e.g. "boundaries_not_found" (D-005), "llm_fallback"
-    # (FR-19). Replace the list to change it (see JSON_VALUE).
+    # Things staff should look at, e.g. "boundaries_not_found", "llm_fallback"
+    # Replace the list to change it (see JSON_VALUE).
     flags: Mapped[list[str]] = mapped_column(JSON_VALUE, default=list)
     created_at: Mapped[datetime] = _created()
     updated_at: Mapped[datetime] = _updated()
@@ -274,7 +274,7 @@ class Job(Base):
         return next((p for p in self.publications if p.target == target), None)
 
     def publication_summary(self) -> dict[str, str | None]:
-        """The fields of the PRD's Publication entity (§8.2), from the per-target rows."""
+        """The fields of the Publication entity, from the per-target rows."""
 
         def value(target: TargetKind, attribute: str) -> str | None:
             row = self.publication(target)
@@ -308,7 +308,7 @@ class StageRun(Base):
     started_at: Mapped[datetime] = mapped_column(default=utcnow)
     finished_at: Mapped[datetime | None]
     error: Mapped[str | None] = mapped_column(Text)
-    # Compute time, audio seconds, LLM tokens ... (NFR-7, NFR-8, D-020).
+    # Compute time, audio seconds, LLM tokens ....
     metrics: Mapped[dict[str, Any]] = mapped_column(JSON_VALUE, default=dict)
 
     job: Mapped[Job] = relationship(back_populates="stage_runs")
@@ -328,7 +328,7 @@ class JobEvent(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     job_id: Mapped[int] = _job_fk()
     at: Mapped[datetime] = mapped_column(default=utcnow)
-    kind: Mapped[str] = mapped_column(String(40))  # e.g. "held", "released" (T-102)
+    kind: Mapped[str] = mapped_column(String(40))  # e.g. "held", "released"
     actor_kind: Mapped[ActorKind] = mapped_column(enum_type(ActorKind), default=ActorKind.SYSTEM)
     actor_name: Mapped[str | None] = mapped_column(String(200))  # staff user or worker
     stage: Mapped[Stage | None] = mapped_column(enum_type(Stage))
@@ -342,7 +342,7 @@ class JobEvent(Base):
 
 
 class CutList(Base):
-    """Kept and removed segments of one cleaning run (PRD CutList; FR-9, FR-12)."""
+    """Kept and removed segments of one cleaning run."""
 
     __tablename__ = "cut_lists"
     __table_args__ = (
@@ -361,7 +361,7 @@ class CutList(Base):
     final_duration_seconds: Mapped[float]
     # [{"start": 0.0, "end": 312.4, "action": "remove", "reason": "before class"}, ...]
     segments: Mapped[list[dict[str, Any]]] = mapped_column(JSON_VALUE)
-    # Thresholds and phrases used, so a wrong cut can be explained (UJ-5).
+    # Thresholds and phrases used, so a wrong cut can be explained.
     parameters: Mapped[dict[str, Any]] = mapped_column(JSON_VALUE, default=dict)
     created_at: Mapped[datetime] = _created()
 
@@ -373,7 +373,7 @@ class CutList(Base):
 
 
 class Transcript(Base):
-    """Full text and timestamped segments (PRD Transcript; FR-13, FR-14)."""
+    """Full text and timestamped segments."""
 
     __tablename__ = "transcripts"
     __table_args__ = (UniqueConstraint("job_id", "kind"),)
@@ -396,19 +396,19 @@ class Transcript(Base):
 
 
 class VideoMetadata(Base):
-    """Title, description, chapters and thumbnail (PRD VideoMetadata; FR-15 ... FR-19)."""
+    """Title, description, chapters and thumbnail."""
 
     __tablename__ = "video_metadata"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     job_id: Mapped[int] = _job_fk(unique=True)
     title: Mapped[str] = mapped_column(String(200))
-    summary: Mapped[str] = mapped_column(Text, default="")  # short topic list (FR-17)
+    summary: Mapped[str] = mapped_column(Text, default="")  # short topic list
     description: Mapped[str] = mapped_column(Text, default="")
     # [{"start": 0.0, "title": "..."}, ...]
     chapters: Mapped[list[dict[str, Any]]] = mapped_column(JSON_VALUE, default=list)
     thumbnail_path: Mapped[str | None] = mapped_column(String(1024))
-    # Model, prompt names, attempts, fallback used (FR-19).
+    # Model, prompt names, attempts, fallback used.
     generator: Mapped[dict[str, Any]] = mapped_column(JSON_VALUE, default=dict)
     created_at: Mapped[datetime] = _created()
     updated_at: Mapped[datetime] = _updated()
@@ -417,7 +417,7 @@ class VideoMetadata(Base):
 
 
 class ConsentCheck(Base):
-    """One consent check of a group before upload (PRD ConsentCheck; FR-20 ... FR-22)."""
+    """One consent check of a group before upload."""
 
     __tablename__ = "consent_checks"
 
@@ -445,7 +445,7 @@ class ConsentCheck(Base):
 
 
 class PublicationTarget(Base):
-    """Publication of a job's video to one target, retried on its own (FR-23 ... FR-29).
+    """Publication of a job's video to one target, retried on its own.
 
     ``external_id``: YouTube video id, Slack message ts, Classroom post id, Library entry id.
     ``url``: watch URL, Slack message link, Classroom link, Library link.
@@ -464,7 +464,7 @@ class PublicationTarget(Base):
     status: Mapped[PublicationStatus] = mapped_column(
         enum_type(PublicationStatus), default=PublicationStatus.PENDING
     )
-    dry_run: Mapped[bool] = mapped_column(default=False)  # D-016
+    dry_run: Mapped[bool] = mapped_column(default=False)
     external_id: Mapped[str | None] = mapped_column(String(200))
     url: Mapped[str | None] = mapped_column(String(1024))
     details: Mapped[dict[str, Any]] = mapped_column(JSON_VALUE, default=dict)
@@ -478,7 +478,7 @@ class PublicationTarget(Base):
 
 
 class LibraryEntry(Base):
-    """Interim Academy Library catalogue entry inside Reel (D-008; FR-28)."""
+    """Interim Academy Library catalogue entry inside Reel."""
 
     __tablename__ = "library_entries"
     __table_args__ = (_NO_ID_REUSE,)
@@ -501,9 +501,9 @@ class LibraryEntry(Base):
 
 
 class StaffUser(Base):
-    """Dashboard login (T-802). Usernames are stored in canonical form.
+    """Dashboard login. Usernames are stored in canonical form.
 
-    T-1013: an ``admin`` sees every recording and manages the accounts; a ``user`` (who
+    An ``admin`` sees every recording and manages the accounts; a ``user`` (who
     registered in the dashboard) sees only their own uploads. A user's uploads are only
     processed, unless the admin allowed them to publish (``can_publish``)."""
 

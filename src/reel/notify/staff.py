@@ -1,4 +1,4 @@
-"""Consume job events into short Armenian staff alerts (T-801).
+"""Consume job events into short Armenian staff alerts.
 
 One active consumer process per database is required. Instances/threads in this process
 are serialised. A pending payload plus Slack metadata recovery handles a restart after
@@ -32,8 +32,8 @@ from reel.publish.slack import (
     render_message,
 )
 
-# After the upload, only these flags need staff at once (R-5: YouTube locked the video
-# to private, T-706).
+# After the upload, only these flags need staff at once (YouTube locked the video
+# to private).
 URGENT_UPLOAD_FLAGS = frozenset({"youtube_not_unlisted"})
 
 log = logging.getLogger("reel.notify")

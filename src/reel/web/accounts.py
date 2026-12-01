@@ -1,4 +1,4 @@
-"""Accounts in the dashboard (T-1013, D-065): registration, and the admin's account pages.
+"""Accounts in the dashboard: registration, and the admin's account pages.
 
 - ``GET/POST /register``: a new user gives their first and last name, email, an optional
   phone number and a password, and is signed in at once. The email is the username. The

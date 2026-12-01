@@ -1,4 +1,4 @@
-"""Consent port and common validation (T-601, D-008, D-019).
+"""Consent port and common validation.
 
 A nonempty roster with all students granted passes. Denied, missing, null or
 unrecognised student status means opted_out. Unknown groups/empty rosters are unknown;
@@ -38,7 +38,7 @@ class StudentConsent:
 
 @dataclass(frozen=True)
 class ConsentDecision:
-    """Consent evidence ready for T-602 to persist in a ConsentCheck."""
+    """Consent evidence ready for the consent stage to persist in a ConsentCheck."""
 
     result: ConsentResult
     group_ref: str | None
@@ -132,7 +132,7 @@ def _decision(group_ref: str, students: tuple[StudentConsent, ...]) -> ConsentDe
             ConsentResult.OPTED_OUT,
             group_ref,
             students,
-            "At least one student denied consent or has an unknown status (D-019).",
+            "At least one student denied consent or has an unknown status.",
         )
     return ConsentDecision(
         ConsentResult.PASSED,

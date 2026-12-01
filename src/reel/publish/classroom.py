@@ -1,4 +1,4 @@
-"""Published Classroom link cards with recovery and checkpointed replacement (T-704).
+"""Published Classroom link cards with recovery and checkpointed replacement.
 
 The caller serialises attempts for a job and persists every on_state snapshot.
 Stable API link attachments are immutable for both supported published post types.

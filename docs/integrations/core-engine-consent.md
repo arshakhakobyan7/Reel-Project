@@ -1,6 +1,6 @@
-# Core Engine consent API — proposal (T-601)
+# Core Engine consent API — proposal
 
-Status: proposed for agreement with the Core Engine team (D-008). JSON is UTF-8;
+Status: proposed for agreement with the Core Engine team. JSON is UTF-8;
 responses use `Content-Type: application/json`. Deploy the real service over HTTPS.
 The bundled mock binds only to `127.0.0.1` on a free port.
 
@@ -52,7 +52,7 @@ accepted: Reel calculates the overall result from every student entry.
 | Evidence / response | Reel result |
 |---|---|
 | Nonempty roster, every student `granted` | `passed` |
-| Any `denied`, `unknown`, missing/null/unrecognised status | `opted_out` (D-019) |
+| Any `denied`, `unknown`, missing/null/unrecognised status | `opted_out` |
 | Empty roster | `unknown`; there is no affirmative student evidence |
 | HTTP 404 with exactly `{"error":"group_not_found"}` | `unknown` |
 | Timeout, connection/TLS failure, HTTP 5xx | `unreachable` |
@@ -64,12 +64,12 @@ Other service errors may use `{"error":"invalid_request"}` (400),
 `{"error":"temporarily_unavailable"}` (503). Reel does not expose their response bodies.
 Bodies are limited to 1 MiB; duplicate JSON keys and nonfinite numbers are rejected.
 The configured `consent.timeout_seconds` is passed to urllib; retries/holds belong to
-T-602. Providers perform no retries, DB writes or publishing themselves.
+the consent stage. Providers perform no retries, DB writes or publishing themselves.
 
 ## Interim file registry
 
 `config/consent.example.json` contains synthetic data only. Copy/adapt it to the local
-registry when deploying; T-601 does not create or read the real private registry.
+registry when deploying; Reel does not create or read the real private registry.
 The root object is keyed by group name (Unicode case-insensitive lookup). Each value
 contains `students` in the same format and optional `group_ref` (defaults to the group
 name). Duplicate/case-colliding groups, duplicate ids, extra fields, invalid JSON or
@@ -82,7 +82,7 @@ partially written registry; such a partial read safely yields `unreachable`.
 
 ## Storage, dry-run and mock
 
-T-602 will store provider name, `group_ref`, only student `id`/normalised `status`, overall
+The consent stage stores provider name, `group_ref`, only student `id`/normalised `status`, overall
 `ConsentResult`, a locally generated message, and the DB's UTC `checked_at`. The response
 echo and token are not stored. Opaque ids remain sensitive: staff-only access and existing
 retention rules apply. No lesson media, transcript, names or emails are sent to this API.

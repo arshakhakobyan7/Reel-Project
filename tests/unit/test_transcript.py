@@ -1,4 +1,4 @@
-"""Transcript format, storage and the fake transcriber (T-301)."""
+"""Transcript format, storage and the fake transcriber."""
 
 import json
 import math

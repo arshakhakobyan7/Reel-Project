@@ -18,7 +18,7 @@ Staff follow everything in an Armenian dashboard.
 Everything runs on one Windows PC with free software. The speech model and the language
 model run locally, so no lesson audio or transcript leaves the PC.
 
-> **Status:** MVP. See [PROGRESS.md](PROGRESS.md) for the state and the known limitations.
+> **Status:** MVP.
 
 ## Contents
 
@@ -144,7 +144,7 @@ link. The file is `data\jobs\<job>\cleaned.mp4`, next to `thumbnail.jpg` and
 `metadata.json` (title, description, chapters). While publishing is dry-run, this is the
 only copy, and the daily cleanup does not remove it.
 
-**Accounts (T-1013, D-065).** The admin's account is made with `reel user add <name> --admin`.
+**Accounts.** The admin's account is made with `reel user add <name> --admin`.
 Other people register on the login page (**Գրանցվել**: first and last name, email, an
 optional phone number, a password) and sign in with their email at once. They see only their
 own recordings. Their videos are processed but not published: they download the result from
@@ -205,7 +205,7 @@ the share done without staff, failures per stage and compute time. The time budg
 | The LLM does not start | `tools\ollama` and `models\ollama` must exist (`scripts\setup_ollama.py`). Reel starts Ollama by itself only when it is needed. |
 | "Reel is not connected to Google" / "access was revoked" | Run `reel auth google` again. An External app in *Testing* loses access after 7 days ([docs/setup/google.md](docs/setup/google.md)). |
 | YouTube "quota" | Reel waits until the daily quota resets (midnight Pacific Time) and goes on by itself. |
-| A video is flagged `youtube_not_unlisted` | YouTube locked it to private. See R-5 in [docs/setup/google.md](docs/setup/google.md). |
+| A video is flagged `youtube_not_unlisted` | YouTube locked it to private. See "Private lock" in [docs/setup/google.md](docs/setup/google.md). |
 | Slack posts fail with `invalid_channel` | Use the channel **ID** (for example `C0123456789`), not its name. |
 | The dashboard says "Ձևի ժամկետն անցել է" | The page was open for too long. Reload it and try again. |
 | Login refused after several tries | Wait 15 minutes, or reset the password: `reel user password <name>`. |
@@ -216,15 +216,11 @@ the share done without staff, failures per stage and compute time. The time budg
 
 | File | Content |
 |---|---|
-| [PROGRESS.md](PROGRESS.md) | State, development log and known limitations (read first) |
-| [TASKS.md](TASKS.md) | Plan and task status |
-| [DECISIONS.md](DECISIONS.md) | Decisions and their reasons |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture |
 | [CHANGELOG.md](CHANGELOG.md) | Changes |
 | [THIRD_PARTY.md](THIRD_PARTY.md) | Every dependency and its free licence |
 | [docs/setup/](docs/setup/) | Google setup, autostart, the dashboard on the network (HTTPS) |
 | [docs/integrations/](docs/integrations/) | Contracts for the Core Engine, the Academy Library and Reel's own API |
-| [docs/](docs/) | PRD (English and Armenian) and the original brief |
 
 ## Folders
 
@@ -234,7 +230,7 @@ the share done without staff, failures per stage and compute time. The time budg
 | `tests/` | Automated tests (`unit/`, `integration/`) | yes |
 | `config/` | Example configuration and LLM prompts | examples only |
 | `scripts/` | Setup and helper scripts | yes |
-| `docs/` | PRD, brief, setup guides, integration contracts | yes |
+| `docs/` | Setup guides, integration contracts | yes |
 | `tools/` | Downloaded tools (FFmpeg, Ollama) | no |
 | `models/` | Downloaded models (Whisper, Ollama, person detector) | no |
 | `data/` | Database `reel.db` (with SQLite's `reel.db-wal`/`-shm` files, which must stay together with it), per-job working files, uploads | no |

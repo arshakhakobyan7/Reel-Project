@@ -1,4 +1,4 @@
-"""Synthetic "lessons" for tests (T-201): parts with a moving or static picture and a tone,
+"""Synthetic "lessons" for tests: parts with a moving or static picture and a tone,
 noise (speech stand-in) or silence, generated with FFmpeg's built-in sources."""
 
 from dataclasses import dataclass

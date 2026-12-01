@@ -1,4 +1,4 @@
-"""Google OAuth for YouTube and Classroom (T-701; NFR-5, R-7, D-047).
+"""Google OAuth for YouTube and Classroom.
 
 ``reel auth google`` runs Google's installed-app flow: a one-time browser sign-in, answered on a
 local loopback address (``http://127.0.0.1:<port>``) with PKCE and a random ``state``. The

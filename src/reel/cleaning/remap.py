@@ -1,9 +1,9 @@
-"""The raw transcript on the cleaned timeline (T-406; FR-12, FR-13).
+"""The raw transcript on the cleaned timeline.
 
 Every time is mapped through the cut list. Text that was cut out of the video is dropped:
 - with word times, a word stays when its middle is kept; a segment without kept words is
   dropped, and its text is rebuilt from the kept words when some were dropped;
-- without word times (the default, D-036), a segment stays when at least half of it is kept.
+- without word times (the default), a segment stays when at least half of it is kept.
 Boundary segments are clipped by the mapping itself (cut time collapses to the cut).
 """
 

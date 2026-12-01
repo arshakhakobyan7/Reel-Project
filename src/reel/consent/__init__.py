@@ -1,4 +1,4 @@
-"""Consent providers for Core Engine and the interim local registry (T-601)."""
+"""Consent providers for Core Engine and the interim local registry."""
 
 from reel.consent.provider import (
     ConsentDecision,

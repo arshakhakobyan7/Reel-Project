@@ -1,4 +1,4 @@
-"""Thumbnail wrapping, literal filter paths and cmap parsing without FFmpeg (T-503)."""
+"""Thumbnail wrapping, literal filter paths and cmap parsing without FFmpeg."""
 
 import struct
 

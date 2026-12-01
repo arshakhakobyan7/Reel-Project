@@ -1,4 +1,4 @@
-"""Real thumbnail generation from 9.04 seconds of synthetic video only (T-503)."""
+"""Real thumbnail generation from 9.04 seconds of synthetic video only."""
 
 import shutil
 import subprocess

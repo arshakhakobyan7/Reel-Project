@@ -1,4 +1,4 @@
-"""Dashboard foundation: login, sessions, CSRF, throttling, accounts, ``reel serve`` (T-802)."""
+"""Dashboard foundation: login, sessions, CSRF, throttling, accounts, ``reel serve``."""
 
 import io
 import re

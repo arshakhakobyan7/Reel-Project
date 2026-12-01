@@ -1,4 +1,4 @@
-"""What a pipeline stage looks like to the worker runtime (T-103, NFR-10).
+"""What a pipeline stage looks like to the worker runtime.
 
 A stage is a class with a ``name`` (one of the pipeline stages), a ``heavy`` flag and a
 ``run(ctx)`` method. ``run`` returns normally on success (optionally a ``StageResult``) or
@@ -30,7 +30,7 @@ log = logging.getLogger("reel.worker")
 
 
 class Hold(Exception):
-    """Raised by a stage to put the job on hold for a staff decision (FR-21, D-018)."""
+    """Raised by a stage to put the job on hold for a staff decision."""
 
     def __init__(self, reason: str, message: str = "") -> None:
         super().__init__(message or reason)
@@ -53,14 +53,14 @@ class StageFailed(Exception):
 
 class Discard(Exception):
     """Raised by a stage when the job must not go on at all (e.g. the recording is a
-    duplicate, FR-4): the job is cancelled with this message."""
+    duplicate): the job is cancelled with this message."""
 
 
 class StageCancelled(Exception):
     """Raised by ``ctx.check()`` when the stage must stop; the reason says why."""
 
 
-NOT_PUBLISHED = "only processed: a user's upload is not published (T-1013)"
+NOT_PUBLISHED = "only processed: a user's upload is not published"
 
 
 @dataclass(frozen=True)
@@ -72,7 +72,7 @@ class StageResult:
 
 
 def only_processed(ctx: StageContext) -> bool:
-    """A user's upload that is not published: consent, upload and post do nothing (T-1013)."""
+    """A user's upload that is not published: consent, upload and post do nothing."""
     with ctx.db.transaction() as session:
         return not session.get(Job, ctx.job_id).recording.publish
 
@@ -86,7 +86,7 @@ class StageContext:
 
     def __init__(self, claim: Claim, config: LoadedConfig, db: Database, job_dir: Path) -> None:
         self.claim = claim
-        self.config = config  # snapshot taken when the stage started (NFR-9)
+        self.config = config  # snapshot taken when the stage started
         self.db = db
         self.job_dir = job_dir
         self.log = logging.getLogger(f"reel.stage.{claim.stage}")
@@ -181,7 +181,7 @@ class StageHandler(ABC):
 
     @abstractmethod
     def run(self, ctx: StageContext) -> StageResult | None:
-        """Do the stage's work for ``ctx.job_id``. Must be safe to run again (NFR-2)."""
+        """Do the stage's work for ``ctx.job_id``. Must be safe to run again."""
 
 
 class StageRegistry:

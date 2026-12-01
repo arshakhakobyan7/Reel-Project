@@ -1,4 +1,4 @@
-"""Reload a minimal, case-insensitive consent registry on every check (T-601)."""
+"""Reload a minimal, case-insensitive consent registry on every check."""
 
 from datetime import date
 from pathlib import Path

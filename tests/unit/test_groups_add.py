@@ -1,4 +1,4 @@
-"""Groups typed in the dashboard are added to groups.toml at once (D-061)."""
+"""Groups typed in the dashboard are added to groups.toml at once."""
 
 import threading
 import tomllib

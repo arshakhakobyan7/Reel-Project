@@ -1,14 +1,14 @@
-"""Stage ``chapters`` (T-504; FR-15 … FR-19, FR-3): everything needed to publish the video.
+"""Stage ``chapters``: everything needed to publish the video.
 
 1. **Identification gate:** without a known group and a lesson number the job goes on hold
    ("identification") and staff are notified; after they set them and release the job, the
-   stage runs again (D-018).
-2. Chapters and the topic summary from the clean transcript (T-501, D-044).
-3. Title and description (T-502): the title template, the summary, the chapter list, the footer.
-4. Thumbnail from the cleaned video (T-503): the main topic as the big text, the video title
-   below it. A thumbnail that cannot be made is a flag, not a failure (it is optional, FR-18).
+   stage runs again.
+2. Chapters and the topic summary from the clean transcript.
+3. Title and description: the title template, the summary, the chapter list, the footer.
+4. Thumbnail from the cleaned video: the main topic as the big text, the video title
+   below it. A thumbnail that cannot be made is a flag, not a failure (it is optional).
 5. One ``video_metadata`` row (replaced on a re-run) and ``metadata.json`` in the job folder.
-6. **Unclear speech (T-1012, D-064):** when no chapters could be made and the video has fewer
+6. **Unclear speech:** when no chapters could be made and the video has fewer
    than ``min_words_per_minute`` recognised words per minute, the speech is not clear (a
    microphone that was off, a far-away voice). The title, description and thumbnail are still
    stored, then the job goes on hold ("speech_unclear") and staff are told. They publish the
@@ -41,7 +41,7 @@ THUMBNAIL_FILE = "thumbnail.jpg"
 METADATA_FILE = "metadata.json"
 IDENTIFICATION = "identification"
 NO_THUMBNAIL = "thumbnail_not_made"
-SPEECH_UNCLEAR = "speech_unclear"  # the hold reason and the flag (T-1012)
+SPEECH_UNCLEAR = "speech_unclear"  # the hold reason and the flag
 STAFF_CHAPTERS = "chapters_by_staff"
 
 
@@ -236,7 +236,7 @@ def video_duration(row: VideoMetadata) -> float:
 def set_staff_chapters(
     job: Job, chapters: list[Chapter], cfg: LoadedConfig, by: str
 ) -> list[dict[str, Any]]:
-    """Store the chapters staff set for a video whose speech was not clear (T-1012): the
+    """Store the chapters staff set for a video whose speech was not clear: the
     chapter list, the description rebuilt with them, and ``metadata.json``."""
     row = job.video_metadata
     if row is None:

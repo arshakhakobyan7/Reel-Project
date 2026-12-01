@@ -1,4 +1,4 @@
-"""Durable staff notification outbox (T-801)."""
+"""Durable staff notification outbox."""
 
 from reel.notify.staff import StaffNotifier
 

@@ -1,4 +1,4 @@
-"""Recordings uploaded through the dashboard, in resumable chunks (T-807; D-035, D-051).
+"""Recordings uploaded through the dashboard, in resumable chunks.
 
 An upload holds the files of one lesson (one file, or several parts in recording order).
 Each file is written to ``data/uploads/<id>/`` piece by piece; a file's size on disk is how
@@ -162,7 +162,7 @@ class UploadStore:
         return self.status(upload_id)
 
     def owner(self, upload_id: str) -> str:
-        """The username that started the upload (T-1013)."""
+        """The username that started the upload."""
         return str(self._read(upload_id).get("created_by", ""))
 
     def status(self, upload_id: str) -> dict[str, Any]:
@@ -231,7 +231,7 @@ class UploadStore:
     ) -> int:  # fmt: skip
         """Check every file is complete, move them into ``data/recordings/<id>/`` and create
         the recording and its job. Returns the job id. ``owner_id``: the account that
-        uploaded it; ``publish=False``: the recording is only processed (T-1013)."""
+        uploaded it; ``publish=False``: the recording is only processed."""
         lock = self._lock(upload_id)
         if not lock.acquire(blocking=False):
             raise UploadError("Այս վերբեռնումն արդեն գրվում է մեկ այլ հարցմամբ։", 409)
@@ -274,7 +274,7 @@ def create_lesson(
     session: Session, meta: dict[str, Any], folder: Path, by: str, *,
     owner_id: int | None = None, publish: bool = True,
 ) -> int:  # fmt: skip
-    """One recording and one job for the uploaded files (D-035): one file is a recording like
+    """One recording and one job for the uploaded files: one file is a recording like
     a watched one; several files are its parts, in order (``media_info["parts"]``)."""
     from reel.queue import create_job
 

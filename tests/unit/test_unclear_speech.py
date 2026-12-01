@@ -1,5 +1,5 @@
 """A video whose speech is not clear: staff publish it as it is, with their chapters, or
-cancel it (T-1012, D-064)."""
+cancel it."""
 
 import json
 

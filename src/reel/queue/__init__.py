@@ -1,4 +1,4 @@
-"""Persistent job queue, job state machine (T-102) and worker runtime (T-103)."""
+"""Persistent job queue, job state machine and worker runtime."""
 
 from reel.queue.jobs import (
     Claim,

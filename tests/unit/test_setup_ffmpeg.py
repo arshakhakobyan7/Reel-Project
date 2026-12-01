@@ -1,4 +1,4 @@
-"""Tests for scripts/setup_ffmpeg.py with a fake build archive (T-002). No network access."""
+"""Tests for scripts/setup_ffmpeg.py with a fake build archive. No network access."""
 
 import importlib.util
 import json

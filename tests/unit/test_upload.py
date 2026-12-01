@@ -1,4 +1,4 @@
-"""Uploading recordings through the dashboard, in resumable pieces (T-807)."""
+"""Uploading recordings through the dashboard, in resumable pieces."""
 
 import gc
 import hashlib
@@ -183,7 +183,7 @@ def test_the_group_is_typed_and_matched_to_groups_toml(site):
     assert site.client.get(f"/uploads/{known.json()['id']}").json()["group"] == "Python 12"
     wrong = start(site, [11], group="Rust 1", lesson="x")  # a wrong form adds no group
     assert wrong.status_code == 400
-    new = start(site, [11], group="Go  1")  # not in groups.toml: added to it (D-061)
+    new = start(site, [11], group="Go  1")  # not in groups.toml: added to it
     assert new.status_code == 201
     assert site.client.get(f"/uploads/{new.json()['id']}").json()["group"] == "Go 1"
     groups_file = site.cfg.paths.groups_file

@@ -1,4 +1,4 @@
-"""The PC's sleep and Reel's work (T-1002 finding, D-056).
+"""The PC's sleep and Reel's work.
 
 A laptop that sleeps in the middle of a stage stops all work until it wakes. Two things
 follow from that:

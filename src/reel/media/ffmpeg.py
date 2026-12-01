@@ -1,4 +1,4 @@
-"""FFmpeg building blocks (T-201): a runner with progress and cancellation, ``probe``,
+"""FFmpeg building blocks: a runner with progress and cancellation, ``probe``,
 ``validate`` and ``extract_audio`` (16 kHz mono WAV for speech recognition)."""
 
 import json
@@ -193,7 +193,7 @@ def validate(
     check_seconds: float = 3.0,
     on_cancel: CancelHook | None = None,
 ) -> MediaInfo:
-    """Check that the file is a usable recording (FR-2), else raise ``InvalidMedia``.
+    """Check that the file is a usable recording, else raise ``InvalidMedia``.
 
     Video and audio must be present and the duration known and long enough. The first and
     the last ``check_seconds`` are decoded: a truncated or damaged file fails there. (A full

@@ -1,12 +1,11 @@
-"""Stages ``upload`` (YouTube) and ``post`` (Slack, Classroom, Academy Library) (T-706;
-FR-23 … FR-29, NFR-2, G-3, D-048).
+"""Stages ``upload`` (YouTube) and ``post`` (Slack, Classroom, Academy Library).
 
 Upload
-- The cleaned video goes to YouTube as unlisted (D-017), with the stored title,
+- The cleaned video goes to YouTube as unlisted, with the stored title,
   description, thumbnail and the group's playlist.
 - Every state snapshot of the YouTube publisher is saved at once in
   ``publication_targets.details``. After a crash the next attempt resumes the same upload,
-  and a retry never makes a second video (NFR-2).
+  and a retry never makes a second video.
 - When the daily YouTube quota is used up, the next attempt waits until the quota resets
   (midnight Pacific Time).
 
@@ -20,7 +19,7 @@ Post
 - A target is skipped when the group has no place for it (no Slack channel or Classroom
   course in ``groups.toml``).
 - While YouTube is in dry-run there is no real link, so every post is a dry-run preview
-  too, whatever the target's own mode (D-048).
+  too, whatever the target's own mode.
 - A dry-run never overwrites a real publication: its preview is kept next to it.
 
 Every write checks that this attempt still holds the job, so an attempt that lost its
@@ -474,7 +473,7 @@ class PostStage(StageHandler):
         video = read_record(ctx.db, ctx.job_id, TargetKind.YOUTUBE)
         if video.status is not PublicationStatus.PUBLISHED:
             raise StageFailed("the video is not uploaded; run Uploaded again", retryable=False)
-        preview = not video.live  # no real link: every post is a preview (D-048)
+        preview = not video.live  # no real link: every post is a preview
         url = PREVIEW_URL if preview else str(video.url)
         tokens: list[AccessTokens] = []
 

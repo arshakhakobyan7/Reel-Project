@@ -1,4 +1,4 @@
-"""The signed-in account's details and password (T-1016, D-068)."""
+"""The signed-in account's details and password."""
 
 import logging
 from collections.abc import Callable, Coroutine

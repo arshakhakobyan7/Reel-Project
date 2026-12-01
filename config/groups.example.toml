@@ -1,8 +1,8 @@
-# Group mapping (FR-34). Copy to config/groups.toml (or run `reel config init`).
+# Group mapping. Copy to config/groups.toml (or run `reel config init`).
 #
 # One [groups."<name>"] table per group. A recording belongs to the group whose name
 # (or alias) matches its folder inside a watched folder:
-#     <watched folder>/<group folder>/<recording file>          (D-018)
+#     <watched folder>/<group folder>/<recording file>         
 # Matching ignores letter case and treats spaces, "_" and "-" alike.
 # IDs may stay empty while the matching integration runs in dry-run mode.
 

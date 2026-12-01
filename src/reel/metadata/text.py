@@ -1,4 +1,4 @@
-"""Deterministic chapter validation and YouTube-ready metadata text (T-502)."""
+"""Deterministic chapter validation and YouTube-ready metadata text."""
 
 import math
 import string

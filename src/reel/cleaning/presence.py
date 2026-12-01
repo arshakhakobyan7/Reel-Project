@@ -1,6 +1,6 @@
-"""Is anybody at the board? Long empty stretches are shortened (T-403; FR-8, D-040).
+"""Is anybody at the board? Long empty stretches are shortened.
 
-The user's rule: when nobody is at the board for more than ``min_empty_seconds`` (10 s), the
+The rule: when nobody is at the board for more than ``min_empty_seconds`` (10 s), the
 stretch is shortened to ``keep_seconds`` (5 s, half kept at each side), whether or not someone
 is heard. This removes the break (usually between the parts of a lesson, but not always) and
 every other empty stretch.
@@ -39,7 +39,7 @@ log = logging.getLogger("reel.cleaning")
 INPUT_SIZE = 416  # both YOLOX models take 416 x 416 pictures
 PAD_VALUE = 114  # YOLOX letterbox colour
 PERSON = 0  # COCO class index
-MASK_SCORE = 0.25  # people masked out for the framing (D-058): also small and unsure ones
+MASK_SCORE = 0.25  # people masked out for the framing: also small and unsure ones
 MAX_PEOPLE = 50
 
 
@@ -138,7 +138,7 @@ class BoardAnalysis:
     mode: str  # "keyframes" or "fps", plus "+d3d11va" when decoded on the GPU
     seconds: float  # processing time
     details: dict[str, Any] = field(default_factory=dict)
-    framing: FramingResult | None = None  # D-058, when asked for
+    framing: FramingResult | None = None  # when asked for
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -179,7 +179,7 @@ def empty_stretches(
         if end - start <= settings.min_empty_seconds:
             continue
         empty.append(Interval(start, end))
-        reason = f"nobody at the board for {end - start:.0f} s (D-040)"
+        reason = f"nobody at the board for {end - start:.0f} s"
         removals.append(Removal(start + half, end - half, reason))
     return empty, removals
 
@@ -316,7 +316,7 @@ def analyze_board(
     on_cancel: CancelHook | None = None,
 ) -> BoardAnalysis:
     """Sample the video, find who is at the board, return the empty stretches to shorten.
-    With ``framing``, the same pictures also give the work box (D-058)."""
+    With ``framing``, the same pictures also give the work box."""
     started = time.monotonic()
     video = Path(video)
     width, height, duration, key_interval = _probe_video(ffprobe, video)

@@ -1,6 +1,6 @@
-"""Speech-to-text interface (T-301) and a scripted fake for tests.
+"""Speech-to-text interface and a scripted fake for tests.
 
-The real engine (faster-whisper, T-302) and ``FakeTranscriber`` have the same interface, so
+The real engine (faster-whisper) and ``FakeTranscriber`` have the same interface, so
 every later stage can be tested without a speech model.
 """
 

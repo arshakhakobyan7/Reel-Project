@@ -1,4 +1,4 @@
-"""Representative JPEG thumbnails with literal text and checked font coverage (T-503)."""
+"""Representative JPEG thumbnails with literal text and checked font coverage."""
 
 import ctypes
 import logging

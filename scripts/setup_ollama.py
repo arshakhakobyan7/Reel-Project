@@ -1,4 +1,4 @@
-"""Install Ollama (MIT) into tools/ollama and pull models into models/ollama (T-304).
+"""Install Ollama (MIT) into tools/ollama and pull models into models/ollama.
 
 Usage:
   .venv\\Scripts\\python scripts\\setup_ollama.py                  # install the pinned build

@@ -1,4 +1,4 @@
-"""Secrets on a Linux server (T-1018): the owner-only file store and AES-GCM upload state."""
+"""Secrets on a Linux server: the owner-only file store and AES-GCM upload state."""
 
 import base64
 import os

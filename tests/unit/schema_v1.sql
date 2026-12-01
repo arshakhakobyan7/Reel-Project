@@ -1,5 +1,5 @@
--- The Reel database schema version 1 (T-101 ... T-1012), taken from a real database on
--- 2026-11-21: the starting point of the migration test to version 2 (T-1013).
+-- The Reel database schema version 1, taken from a real database on
+-- 2026-11-21: the starting point of the migration test to version 2.
 
 CREATE TABLE recordings (
 	id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, 
